@@ -1,0 +1,5 @@
+CONFIRMED Анна
+WAITING Борис
+CANCELLED Вера
+WAITING Глеб
+CONFIRMED Дина

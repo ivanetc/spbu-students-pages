@@ -1,0 +1,2 @@
+CONFIRMED Анна
+CANCELLED Вера
