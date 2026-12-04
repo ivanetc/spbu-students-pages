@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">Два состояния одного общего мьютекса</title>
+  <desc id="desc">Три потока обращаются к одному мьютексу. При захвате свободного мьютекса поток становится его владельцем. Остальные потоки, пытающиеся захватить занятый мьютекс, ждут. Когда владелец освобождает мьютекс, его снова можно захватить.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#43515e"/>
+    </marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#25313c;text-anchor:middle;dominant-baseline:middle;font-size:19px}
+      .heading {font-weight:700;font-size:21px}
+      .note {fill:#50606d;font-size:17px}
+      .edge {fill:none;stroke:#43515e;stroke-width:2;marker-end:url(#arrow)}
+      .panel {fill:#fbfcfd;stroke:#c8d1d8;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="880" height="300" fill="#fff"/>
+  <g>
+    <rect class="panel" x="83" y="12" width="154" height="37" rx="8"/>
+    <rect class="panel" x="363" y="12" width="154" height="37" rx="8"/>
+    <rect class="panel" x="643" y="12" width="154" height="37" rx="8"/>
+    <text x="160" y="31">Поток 1</text>
+    <text x="440" y="31">Поток 2</text>
+    <text x="720" y="31">Поток 3</text>
+    <path class="edge" d="M160 50 V80"/>
+    <path class="edge" d="M440 50 V80"/>
+    <path class="edge" d="M720 50 V80"/>
+  </g>
+  <rect class="panel" x="19" y="82" width="842" height="205" rx="12"/>
+  <text class="heading" x="440" y="110">Один общий мьютекс</text>
+  <rect x="48" y="151" width="226" height="82" rx="8" fill="#ecf8f2" stroke="#16824d" stroke-width="2"/>
+  <text class="heading" x="161" y="177">Свободен</text>
+  <text class="note" x="161" y="208">Владельца нет</text>
+  <rect x="606" y="151" width="226" height="82" rx="8" fill="#eef6ff" stroke="#155799" stroke-width="2"/>
+  <text class="heading" x="719" y="177">Занят</text>
+  <text class="note" x="719" y="208">Владелец — один поток</text>
+  <text x="440" y="151">Поток захватывает мьютекс</text>
+  <path class="edge" d="M275 176 H603"/>
+  <path class="edge" d="M605 209 H277"/>
+  <text x="440" y="234">Владелец освобождает мьютекс</text>
+  <text class="note" x="440" y="265">Пока мьютекс занят, другие потоки ждут, если попытаются его захватить.</text>
+</svg>

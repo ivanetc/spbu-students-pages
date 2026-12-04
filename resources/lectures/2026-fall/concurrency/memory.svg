@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="423" viewBox="0 0 880 423" role="img" aria-labelledby="title desc">
+  <title id="title">Локальные стеки и общие объекты внутри процесса</title>
+  <desc id="desc">В процессе одна JVM. Поток main запускает два рабочих потока. У каждого собственный стек. В вызове checkAndSave первый хранит id A и свой count, второй id B и свой count. Оба потока получают ссылку на один объект Path с путём к каталогу data в общей куче JVM.</desc>
+  <defs>
+    <linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#43515e"/></marker>
+    <marker id="hb" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#155799"/></marker>
+    <style>
+      .label,.small,.heading,.code {font-family:Arial,sans-serif;fill:#25313c;font-size:19px}
+      .small {fill:#50606d;font-size:17px}
+      .heading {font-weight:700;font-size:21px}
+      .code {font-family:Menlo,Consolas,monospace;font-size:18px}
+      .panel {fill:#fbfcfd;stroke:#c8d1d8;stroke-width:1.5}
+      .active {fill:#eef6ff;stroke:#155799;stroke-width:2}
+      .wait {fill:#f4f6f7;stroke:#596774;stroke-width:1.8;stroke-dasharray:6 4}
+      .resource {fill:#ecf8f2;stroke:#16824d;stroke-width:2}
+      .focus {fill:#fff;stroke:url(#accent);stroke-width:3}
+      .edge,.plain,.subtle,.waiting,.sync {fill:none;stroke:#43515e;stroke-width:2}
+      .edge,.waiting {marker-end:url(#arrow)}
+      .waiting {stroke-dasharray:6 5}
+      .sync {stroke:#155799;stroke-width:2.5;marker-end:url(#hb)}
+      .subtle {stroke:#c8d1d8;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="880" height="423" fill="#fff"/>
+  <rect class="panel" x="20" y="18" width="840" height="387" rx="8"/>
+  <text class="heading" x="42" y="44" text-anchor="start" dominant-baseline="middle">Один процесс · одна JVM</text>
+  <text class="small" x="42" y="70" text-anchor="start" dominant-baseline="middle">Одно адресное пространство</text>
+  <rect class="panel" x="264" y="92" width="352" height="58" rx="8"/>
+  <text class="label" x="440.0" y="109.0" text-anchor="middle" dominant-baseline="middle">Поток main</text>
+  <text class="label" x="440.0" y="133.0" text-anchor="middle" dominant-baseline="middle">Свой стек · запускает два worker</text>
+  <path class="edge" d="M380 151 V164 H215 V181"/>
+  <path class="edge" d="M500 151 V164 H665 V181"/>
+  <rect class="active" x="47" y="184" width="336" height="66" rx="8"/>
+  <text class="label" x="215.0" y="205.0" text-anchor="middle" dominant-baseline="middle">Поток worker-1</text>
+  <text class="label" x="215.0" y="229.0" text-anchor="middle" dominant-baseline="middle">В стеке id = &quot;A&quot; и свой count</text>
+  <rect class="active" x="497" y="184" width="336" height="66" rx="8"/>
+  <text class="label" x="665.0" y="205.0" text-anchor="middle" dominant-baseline="middle">Поток worker-2</text>
+  <text class="label" x="665.0" y="229.0" text-anchor="middle" dominant-baseline="middle">В стеке id = &quot;B&quot; и свой count</text>
+  <rect class="panel" x="47" y="299" width="786" height="89" rx="8"/>
+  <text class="heading" x="440" y="315" text-anchor="middle" dominant-baseline="middle">Общая куча JVM</text>
+  <text class="small" x="440" y="278" text-anchor="middle" dominant-baseline="middle">Две ссылки на один объект</text>
+  <rect class="resource" x="301" y="332" width="278" height="39" rx="8"/>
+  <text class="label" x="440.0" y="351.5" text-anchor="middle" dominant-baseline="middle">Path · путь к каталогу data</text>
+  <path class="edge" d="M215 251 V352 H298"/>
+  <path class="edge" d="M665 251 V352 H582"/>
+</svg>

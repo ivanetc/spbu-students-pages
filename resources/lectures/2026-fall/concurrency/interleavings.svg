@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="358" viewBox="0 0 880 358" role="img" aria-labelledby="title desc">
+  <title id="title">Два чередования инкрементов</title>
+  <desc id="desc">При первом расписании worker-2 читает 1 и записывает 2. При втором оба читают 0 и дважды записывают 1.</desc>
+  <defs>
+    <linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#43515e"/></marker>
+    <marker id="hb" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#155799"/></marker>
+    <style>
+      .label,.small,.heading,.code {font-family:Arial,sans-serif;fill:#25313c;font-size:19px}
+      .small {fill:#50606d;font-size:17px}
+      .heading {font-weight:700;font-size:21px}
+      .code {font-family:Menlo,Consolas,monospace;font-size:18px}
+      .panel {fill:#fbfcfd;stroke:#c8d1d8;stroke-width:1.5}
+      .active {fill:#eef6ff;stroke:#155799;stroke-width:2}
+      .wait {fill:#f4f6f7;stroke:#596774;stroke-width:1.8;stroke-dasharray:6 4}
+      .resource {fill:#ecf8f2;stroke:#16824d;stroke-width:2}
+      .focus {fill:#fff;stroke:url(#accent);stroke-width:3}
+      .edge,.plain,.subtle,.waiting,.sync {fill:none;stroke:#43515e;stroke-width:2}
+      .edge,.waiting {marker-end:url(#arrow)}
+      .waiting {stroke-dasharray:6 5}
+      .sync {stroke:#155799;stroke-width:2.5;marker-end:url(#hb)}
+      .subtle {stroke:#c8d1d8;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="880" height="358" fill="#fff"/>
+  <text class="heading" x="20" y="28" text-anchor="start" dominant-baseline="middle">worker-2 читает после записи worker-1</text>
+  <text class="code" x="20" y="68" text-anchor="start" dominant-baseline="middle">worker-1</text>
+  <line class="subtle" x1="124" y1="68" x2="747" y2="68"/>
+  <rect class="active" x="124" y="53" width="99" height="30" rx="8"/>
+  <text class="small" x="173.5" y="68.0" text-anchor="middle" dominant-baseline="middle">чтение 0</text>
+  <rect class="active" x="227" y="53" width="99" height="30" rx="8"/>
+  <text class="small" x="276.5" y="68.0" text-anchor="middle" dominant-baseline="middle">0 + 1</text>
+  <rect class="active" x="330" y="53" width="99" height="30" rx="8"/>
+  <text class="small" x="379.5" y="68.0" text-anchor="middle" dominant-baseline="middle">запись 1</text>
+  <text class="code" x="20" y="107" text-anchor="start" dominant-baseline="middle">worker-2</text>
+  <line class="subtle" x1="124" y1="107" x2="747" y2="107"/>
+  <rect class="active" x="433" y="92" width="99" height="30" rx="8"/>
+  <text class="small" x="482.5" y="107.0" text-anchor="middle" dominant-baseline="middle">чтение 1</text>
+  <rect class="active" x="536" y="92" width="99" height="30" rx="8"/>
+  <text class="small" x="585.5" y="107.0" text-anchor="middle" dominant-baseline="middle">1 + 1</text>
+  <rect class="active" x="639" y="92" width="99" height="30" rx="8"/>
+  <text class="small" x="688.5" y="107.0" text-anchor="middle" dominant-baseline="middle">запись 2</text>
+  <rect class="resource" x="759" y="67" width="100" height="60" rx="8"/>
+  <text class="small" x="809.0" y="85.0" text-anchor="middle" dominant-baseline="middle">В итоге</text>
+  <text class="small" x="809.0" y="109.0" text-anchor="middle" dominant-baseline="middle">2</text>
+  <text class="heading" x="20" y="188" text-anchor="start" dominant-baseline="middle">Оба читают до первой записи</text>
+  <text class="code" x="20" y="228" text-anchor="start" dominant-baseline="middle">worker-1</text>
+  <line class="subtle" x1="124" y1="228" x2="747" y2="228"/>
+  <rect class="active" x="124" y="213" width="99" height="30" rx="8"/>
+  <text class="small" x="173.5" y="228.0" text-anchor="middle" dominant-baseline="middle">чтение 0</text>
+  <rect class="active" x="330" y="213" width="99" height="30" rx="8"/>
+  <text class="small" x="379.5" y="228.0" text-anchor="middle" dominant-baseline="middle">0 + 1</text>
+  <rect class="active" x="536" y="213" width="99" height="30" rx="8"/>
+  <text class="small" x="585.5" y="228.0" text-anchor="middle" dominant-baseline="middle">запись 1</text>
+  <text class="code" x="20" y="267" text-anchor="start" dominant-baseline="middle">worker-2</text>
+  <line class="subtle" x1="124" y1="267" x2="747" y2="267"/>
+  <rect class="active" x="227" y="252" width="99" height="30" rx="8"/>
+  <text class="small" x="276.5" y="267.0" text-anchor="middle" dominant-baseline="middle">чтение 0</text>
+  <rect class="active" x="433" y="252" width="99" height="30" rx="8"/>
+  <text class="small" x="482.5" y="267.0" text-anchor="middle" dominant-baseline="middle">0 + 1</text>
+  <rect class="active" x="639" y="252" width="99" height="30" rx="8"/>
+  <text class="small" x="688.5" y="267.0" text-anchor="middle" dominant-baseline="middle">запись 1</text>
+  <rect class="resource" x="759" y="227" width="100" height="60" rx="8"/>
+  <text class="small" x="809.0" y="245.0" text-anchor="middle" dominant-baseline="middle">В итоге</text>
+  <text class="small" x="809.0" y="269.0" text-anchor="middle" dominant-baseline="middle">1</text>
+  <line class="edge" x1="124" y1="332" x2="733" y2="332"/>
+  <text class="small" x="754" y="332" text-anchor="start" dominant-baseline="middle">время</text>
+</svg>

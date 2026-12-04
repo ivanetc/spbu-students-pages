@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="352" viewBox="0 0 880 352" role="img" aria-labelledby="title desc">
+  <title id="title">Два потока вошли во внешние блоки. Кто может выйти?</title>
+  <desc id="desc">Время идёт вниз. В current поток worker-1 захватывает монитор progress, в afterSave поток worker-2 захватывает монитор incoming. Во внутренних блоках каждый запрашивает монитор другого. Оба продолжают держать первый монитор. Ни один вызов println не печатает новую сводку.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#43515e"/>
+    </marker>
+    <g id="lock" fill="none" stroke="#155799" stroke-width="2.1">
+      <path d="M4 10V7a5 5 0 0 1 10 0v3"/>
+      <rect x="2" y="10" width="14" height="11" rx="2.5"/>
+      <path d="M9 14v4"/>
+    </g>
+    <style>
+      text {font:18px Arial,sans-serif;fill:#25313c}
+      .center {text-anchor:middle}
+      .title {font-size:21px;font-weight:bold}
+      .name {font:600 19px Menlo,Consolas,monospace}
+      .code {font:18px Menlo,Consolas,monospace}
+      .note {font-size:16px;fill:#50606d}
+      .held {fill:#eef6ff;stroke:#155799;stroke-width:1.9}
+      .wait {fill:#f4f6f7;stroke:#596774;stroke-width:1.8;stroke-dasharray:6 4}
+      .out {fill:#fff;stroke:#aab7bf;stroke-width:1.5}
+      .arrow {fill:none;stroke:#43515e;stroke-width:1.8;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="880" height="352" fill="#fff"/>
+  <text class="title" x="21" y="28">Один возможный порядок захвата</text>
+  <text class="note center" x="45" y="73">Время</text>
+  <path class="arrow" d="M45 87V263"/>
+  <g class="center">
+    <text class="name" x="260" y="68">worker-1</text>
+    <text class="note" x="260" y="90">запрошена сводка · current()</text>
+    <text class="name" x="660" y="68">worker-2</text>
+    <text class="note" x="660" y="90">готов результат B · afterSave(gradeB)</text>
+  </g>
+  <rect class="held" x="83" y="101" width="354" height="50" rx="8"/>
+  <use href="#lock" x="104" y="115"/>
+  <text class="center" x="266" y="132">Захватил <tspan class="code">progress</tspan></text>
+  <rect class="held" x="483" y="101" width="354" height="50" rx="8"/>
+  <use href="#lock" x="504" y="115"/>
+  <text class="center" x="666" y="132">Захватил <tspan class="code">incoming</tspan></text>
+  <path class="arrow" d="M260 152v24"/>
+  <path class="arrow" d="M660 152v24"/>
+  <rect class="wait" x="83" y="180" width="354" height="85" rx="8"/>
+  <rect class="wait" x="483" y="180" width="354" height="85" rx="8"/>
+  <g class="center">
+    <text x="260" y="211">Ждёт <tspan class="code">incoming</tspan> у <tspan class="code">worker-2</tspan></text>
+    <text class="note" x="260" y="243">Всё ещё держит progress</text>
+    <text x="660" y="211">Ждёт <tspan class="code">progress</tspan> у <tspan class="code">worker-1</tspan></text>
+    <text class="note" x="660" y="243">Всё ещё держит incoming</text>
+  </g>
+  <path class="arrow" d="M438 207h41"/>
+  <path class="arrow" d="M482 242h-41"/>
+  <rect class="out" x="83" y="288" width="754" height="48" rx="8"/>
+  <text class="center" x="460" y="318">На экране остаётся прежняя строка · <tspan font-weight="bold">Готово: 1. В очереди: 0</tspan></text>
+</svg>

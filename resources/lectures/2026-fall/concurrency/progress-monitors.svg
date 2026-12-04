@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="434" viewBox="0 0 880 434" role="img" aria-labelledby="title desc">
+  <title id="title">Два потока увеличивают общий счётчик под одним мьютексом</title>
+  <desc id="desc">Время идёт сверху вниз. Оба потока вызывают один синхронизированный метод у объекта progress. Мьютекс сначала свободен. worker-1 захватывает его, читает 0 и записывает 1. В это время worker-2 пытается войти и ждёт. После выхода worker-1 мьютекс свободен. Теперь worker-2 захватывает его, читает 1, записывает 2 и освобождает мьютекс.</desc>
+  <defs>
+    <linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#43515e"/></marker>
+    <marker id="hb" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#155799"/></marker>
+    <style>
+      .label,.small,.heading,.code {font-family:Arial,sans-serif;fill:#25313c;font-size:19px}
+      .small {fill:#50606d;font-size:17px}
+      .heading {font-weight:700;font-size:21px}
+      .code {font-family:Menlo,Consolas,monospace;font-size:18px}
+      .panel {fill:#fbfcfd;stroke:#c8d1d8;stroke-width:1.5}
+      .active {fill:#eef6ff;stroke:#155799;stroke-width:2}
+      .wait {fill:#f4f6f7;stroke:#596774;stroke-width:1.8;stroke-dasharray:6 4}
+      .resource {fill:#ecf8f2;stroke:#16824d;stroke-width:2}
+      .focus {fill:#fff;stroke:url(#accent);stroke-width:3}
+      .edge,.plain,.subtle,.waiting,.sync {fill:none;stroke:#43515e;stroke-width:2}
+      .edge,.waiting {marker-end:url(#arrow)}
+      .waiting {stroke-dasharray:6 5}
+      .sync {stroke:#155799;stroke-width:2.5;marker-end:url(#hb)}
+      .subtle {stroke:#c8d1d8;stroke-width:1.5}
+    </style>
+
+    <g id="open-lock" fill="none" stroke="#247557" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11 V7 a5 5 0 0 1 10 0"/><rect x="3" y="11" width="13" height="11" rx="2.4"/><path d="M9.5 15.5v2"/></g>
+    <g id="closed-lock" fill="none" stroke="#155799" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 V7 a4.5 4.5 0 0 1 9 0 v4"/><rect x="3" y="11" width="13" height="11" rx="2.4"/><path d="M9.5 15.5v2"/></g>
+  </defs>
+  <rect width="880" height="434" fill="#fff"/>
+  <text class="heading" x="16" y="25" text-anchor="start" dominant-baseline="middle">Два потока увеличивают счётчик одного объекта progress</text>
+  <text class="small" x="36" y="65" text-anchor="middle" dominant-baseline="middle">Время</text>
+  <line class="edge" x1="36" y1="84" x2="36" y2="416"/>
+  <text class="code" x="177" y="65" text-anchor="middle" dominant-baseline="middle">worker-1</text>
+  <text class="label" x="402" y="65" text-anchor="middle" dominant-baseline="middle">Мьютекс progress</text>
+  <text class="code" x="627" y="65" text-anchor="middle" dominant-baseline="middle">worker-2</text>
+  <text class="code" x="810" y="65" text-anchor="middle" dominant-baseline="middle">completed</text>
+  <line class="subtle" x1="72" y1="77" x2="860" y2="77"/>
+  <line class="subtle" x1="402" y1="94" x2="402" y2="405"/>
+  <line class="subtle" x1="810" y1="97" x2="810" y2="365"/>
+  <rect x="320" y="85" width="164" height="26" rx="9" fill="#f2f8f4" stroke="#89af9e" stroke-width="1.5"/>
+  <use href="#open-lock" x="337" y="86.0"/>
+  <text class="small" x="371" y="99.0" text-anchor="start" dominant-baseline="middle">Свободен</text>
+  <rect x="320" y="118" width="164" height="109" rx="9" fill="#f3f6fa" stroke="#92a7ba" stroke-width="1.5"/>
+  <use href="#closed-lock" x="337" y="160.5"/>
+  <text class="small" x="371" y="161.5" text-anchor="start" dominant-baseline="middle">Держит</text>
+  <text class="code" x="371" y="185.5" text-anchor="start" dominant-baseline="middle" font-weight="bold">worker-1</text>
+  <rect x="320" y="235" width="164" height="28" rx="9" fill="#f2f8f4" stroke="#89af9e" stroke-width="1.5"/>
+  <use href="#open-lock" x="337" y="237.0"/>
+  <text class="small" x="371" y="250.0" text-anchor="start" dominant-baseline="middle">Свободен</text>
+  <rect x="320" y="272" width="164" height="110" rx="9" fill="#f3f6fa" stroke="#92a7ba" stroke-width="1.5"/>
+  <use href="#closed-lock" x="337" y="315.0"/>
+  <text class="small" x="371" y="316.0" text-anchor="start" dominant-baseline="middle">Держит</text>
+  <text class="code" x="371" y="340.0" text-anchor="start" dominant-baseline="middle" font-weight="bold">worker-2</text>
+  <rect x="320" y="391" width="164" height="28" rx="9" fill="#f2f8f4" stroke="#89af9e" stroke-width="1.5"/>
+  <use href="#open-lock" x="337" y="393.0"/>
+  <text class="small" x="371" y="406.0" text-anchor="start" dominant-baseline="middle">Свободен</text>
+  <rect class="active" x="72" y="116" width="210" height="30" rx="7"/>
+  <text class="small" x="177" y="132" text-anchor="middle" dominant-baseline="middle">Захватывает мьютекс</text>
+  <rect class="active" x="72" y="155" width="210" height="30" rx="7"/>
+  <text class="small" x="177" y="171" text-anchor="middle" dominant-baseline="middle">Читает 0</text>
+  <rect class="active" x="72" y="194" width="210" height="30" rx="7"/>
+  <text class="small" x="177" y="210" text-anchor="middle" dominant-baseline="middle">Записывает 1</text>
+  <rect class="active" x="72" y="234" width="210" height="30" rx="7"/>
+  <text class="small" x="177" y="250" text-anchor="middle" dominant-baseline="middle">Освобождает мьютекс</text>
+  <rect class="active" x="522" y="271" width="210" height="30" rx="7"/>
+  <text class="small" x="627" y="287" text-anchor="middle" dominant-baseline="middle">Захватывает мьютекс</text>
+  <rect class="active" x="522" y="310" width="210" height="30" rx="7"/>
+  <text class="small" x="627" y="326" text-anchor="middle" dominant-baseline="middle">Читает 1</text>
+  <rect class="active" x="522" y="350" width="210" height="30" rx="7"/>
+  <text class="small" x="627" y="366" text-anchor="middle" dominant-baseline="middle">Записывает 2</text>
+  <rect class="active" x="522" y="390" width="210" height="30" rx="7"/>
+  <text class="small" x="627" y="406" text-anchor="middle" dominant-baseline="middle">Освобождает мьютекс</text>
+  <rect class="wait" x="522" y="152" width="210" height="91" rx="7"/>
+  <text class="small" x="627" y="183" text-anchor="middle" dominant-baseline="middle">Пытается войти</text>
+  <text class="small" x="627" y="210" text-anchor="middle" dominant-baseline="middle">Ждёт мьютекс</text>
+  <line class="edge" x1="284" y1="131" x2="315" y2="131"/>
+  <line class="edge" x1="284" y1="249" x2="315" y2="249"/>
+  <line class="edge" x1="520" y1="286" x2="489" y2="286"/>
+  <line class="edge" x1="520" y1="405" x2="489" y2="405"/>
+  <line class="waiting" x1="520" y1="187" x2="489" y2="187"/>
+  <rect class="resource" x="782" y="83" width="56" height="30" rx="7"/>
+  <text class="code" x="810" y="99" text-anchor="middle" dominant-baseline="middle" font-weight="bold">0</text>
+  <rect class="resource" x="782" y="194" width="56" height="30" rx="7"/>
+  <text class="code" x="810" y="210" text-anchor="middle" dominant-baseline="middle" font-weight="bold">1</text>
+  <rect class="resource" x="782" y="350" width="56" height="30" rx="7"/>
+  <text class="code" x="810" y="366" text-anchor="middle" dominant-baseline="middle" font-weight="bold">2</text>
+</svg>
