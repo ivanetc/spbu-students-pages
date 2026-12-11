@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="482" viewBox="0 0 940 482" role="img" aria-labelledby="title description">
+<title id="title">Два ключа в разных ячейках таблицы</title>
+<desc id="description">Потоки 1 и 2 обновляют B под монитором B. Одновременно worker-3 может обновить R под отдельным монитором R.</desc>
+<rect x="1" y="1" width="938" height="480" rx="16" stroke="#dce5ea" fill="#ffffff" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="29" y="37" text-anchor="start" font-size="20" font-weight="600" fill="#172b38">Таблица из 32 ячеек</text>
+<text x="315" y="37" text-anchor="start" font-size="17" font-weight="600" fill="#172b38">bucket 2</text>
+<path d="M399 31 H424 M418 27 L424 31 l-6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="433" y="13" width="91" height="36" rx="8" fill="#eff5f8" stroke="#87a8b8" stroke-width="1.4"/>
+<text x="479" y="37" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">B = 0</text>
+<text x="647" y="37" text-anchor="start" font-size="17" font-weight="600" fill="#172b38">bucket 18</text>
+<path d="M731 31 H756 M750 27 L756 31 l-6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="765" y="13" width="91" height="36" rx="8" fill="#eff5f8" stroke="#87a8b8" stroke-width="1.4"/>
+<text x="811" y="37" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">R = 0</text>
+<path d="M20 62 H920" fill="none" stroke="#cedbe2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="132" text-anchor="middle" font-size="15" font-weight="400" fill="#496173">время</text>
+<path d="M36 144 V419 M31 411 l5 8 5-8" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="90" text-anchor="middle" font-size="21" font-weight="600" fill="#172b38">worker-1</text>
+<text x="205" y="114" text-anchor="middle" font-size="17" font-weight="400" fill="#496173">put("B", 1)</text>
+<path d="M205 125 V417" fill="none" stroke="#dde7ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="486" y="90" text-anchor="middle" font-size="21" font-weight="600" fill="#172b38">worker-2</text>
+<text x="486" y="114" text-anchor="middle" font-size="17" font-weight="400" fill="#496173">put("B", 2)</text>
+<path d="M486 125 V417" fill="none" stroke="#dde7ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="765" y="90" text-anchor="middle" font-size="21" font-weight="600" fill="#172b38">worker-3</text>
+<text x="765" y="114" text-anchor="middle" font-size="17" font-weight="400" fill="#496173">put("R", 3)</text>
+<path d="M765 125 V417" fill="none" stroke="#dde7ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80" y="133" width="250" height="53" rx="8" fill="#edf4f8" stroke="#59839a" stroke-width="1.4"/>
+<text x="205" y="155" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">держит монитор B</text>
+<text x="205" y="176" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">пауза перед записью</text>
+<path d="M205 187 V242" fill="none" stroke="#285e7d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="364" y="173" width="244" height="34" rx="8" fill="#f5f7f8" stroke="#9daeb8" stroke-width="1.4"/>
+<text x="486" y="195" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">ждёт монитор B</text>
+<path d="M486 208 V300" fill="none" stroke="#496173" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="80" y="242" width="250" height="53" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.4"/>
+<text x="205" y="264" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">записал B = 1</text>
+<text x="205" y="285" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">освободил монитор B</text>
+<rect x="364" y="302" width="244" height="53" rx="8" fill="#edf4f8" stroke="#59839a" stroke-width="1.4"/>
+<text x="486" y="324" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">под монитором B</text>
+<text x="486" y="345" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">B = 2, затем выходит</text>
+<path d="M330 277 H346 V324 H360 M354 320 l6 4 -6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640" y="173" width="250" height="53" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.4"/>
+<text x="765" y="195" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">под монитором R</text>
+<text x="765" y="216" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">R = 3, затем выходит</text>
+<path d="M20 432 H920" fill="none" stroke="#cedbe2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="470" y="460" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">Третий worker успел записать R = 3, пока первый ещё держал монитор B.</text>
+</g>
+</svg>

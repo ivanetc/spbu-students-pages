@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="344" viewBox="0 0 880 344" role="img" aria-labelledby="title description">
+  <title id="title">Подписка Лены во время рассылки</title>
+  <desc id="description">Один момент в двух вариантах. Ира уже получила письмо, Олег следующий. Слева поток рассылки держит общий монитор ArrayList, а подписка Лены ждёт. Справа add уже создал новый массив с Леной. Итератор CopyOnWriteArrayList по-прежнему указывает на прежний массив из двух имён.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203744; }
+      .type { font-size: 22px; font-weight: 700; }
+      .label { font-size: 17px; }
+      .small { font-size: 16px; }
+      .name { font-size: 18px; text-anchor: middle; }
+      .ref { fill: none; stroke: #32627c; stroke-width: 1.8; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="878" height="342" rx="14" fill="#ffffff" stroke="#cedbe1"/>
+  <text x="440" y="33" text-anchor="middle" font-size="19" font-weight="600">Письмо уже отправлено Ире. Следующий получатель — Олег.</text>
+  <path d="M18 51 H862 M438 66 V322" stroke="#d4dfe4"/>
+
+  <g>
+    <text class="type" x="30" y="88">ArrayList</text>
+    <text class="label" x="30" y="115">Один монитор для обхода и добавления</text>
+    <rect x="30" y="140" width="382" height="98" rx="10" fill="#eff5f8" stroke="#7295a7" stroke-width="1.5"/>
+    <g fill="none" stroke="#315e77" stroke-width="1.8">
+      <path d="M48 162 v-4 a5 5 0 0 1 10 0 v4"/>
+      <rect x="45" y="162" width="16" height="12" rx="2"/>
+    </g>
+    <text class="label" x="71" y="171">Монитор у потока рассылки</text>
+    <text class="label" x="48" y="208">Итератор</text>
+    <path class="ref" d="M142 202 H180 M174 198 L180 202 L174 206"/>
+    <rect x="187" y="183" width="151" height="36" rx="5" fill="#ffffff" stroke="#698a9a"/>
+    <path d="M262 183 V219" stroke="#91a9b5"/>
+    <text class="name" x="225" y="207">Ира</text>
+    <text class="name" x="300" y="207">Олег</text>
+    <path d="M40 265 v14 M46 265 v14" stroke="#516875" stroke-width="3" stroke-linecap="round"/>
+    <text class="label" x="60" y="278">Подписка Лены ждёт монитор.</text>
+    <text class="small" x="60" y="304">add("Лена") выполнится после обхода.</text>
+  </g>
+
+  <g>
+    <text class="type" x="461" y="88">CopyOnWriteArrayList</text>
+    <text class="label" x="461" y="115">У итератора сохраняется прежний массив</text>
+    <text class="label" x="461" y="170">Итератор</text>
+    <path class="ref" d="M547 164 H610 M604 160 L610 164 L604 168"/>
+    <rect x="617" y="145" width="148" height="36" rx="5" fill="#f3f7f9" stroke="#698a9a"/>
+    <path d="M691 145 V181" stroke="#91a9b5"/>
+    <text class="name" x="654" y="169">Ира</text>
+    <text class="name" x="728" y="169">Олег</text>
+    <path d="M632 187 V223" fill="none" stroke="#32627c" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <path class="ref" d="M628 217 L632 223 L636 217"/>
+    <text class="small" x="645" y="210">копирование при add</text>
+    <text class="label" x="461" y="255">Список</text>
+    <path class="ref" d="M547 249 H610 M604 245 L610 249 L604 253"/>
+    <rect x="617" y="230" width="222" height="36" rx="5" fill="#f3f7f9" stroke="#698a9a"/>
+    <path d="M765 230 H834 Q839 230 839 235 V261 Q839 266 834 266 H765 Z" fill="#def2e7" stroke="#277350"/>
+    <path d="M691 230 V266" stroke="#91a9b5"/>
+    <text class="name" x="654" y="254">Ира</text>
+    <text class="name" x="728" y="254">Олег</text>
+    <text class="name" x="802" y="254">Лена</text>
+    <path d="M465 298 l4 4 9-11" fill="none" stroke="#277350" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="label" x="489" y="303">Подписка Лены завершилась.</text>
+  </g>
+</svg>

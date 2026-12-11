@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="391" viewBox="0 0 930 391" role="img" aria-labelledby="title description">
+  <title id="title">Где находится пул и когда появляются его worker</title>
+  <desc id="description">В одном процессе JVM локальная переменная pool на стеке main ссылается на объект в куче. Пул управляет очередью и двумя рабочими потоками, которые исполняют задачи A и B. В OpenJDK 21 newFixedThreadPool(2) создаёт пул без запущенных worker. Отправка первых двух задач запускает их. При выходе из try метод close при штатном завершении ждёт принятые задачи и остановку worker.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203744; }
+      .title { font-size: 19px; font-weight: 700; }
+      .role { font-size: 18px; font-weight: 700; }
+      .label { font-size: 17px; }
+      .small { font-size: 16px; }
+      .arrow { fill: none; stroke: #32627c; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="928" height="389" rx="14" fill="#ffffff" stroke="#cfdae0"/>
+  <rect x="17" y="14" width="896" height="219" rx="12" fill="#fafcfd" stroke="#b7c9d2"/>
+  <g text-anchor="middle">
+    <text class="title" x="465" y="43">Один процесс JVM во время проверки A и B</text>
+
+    <rect x="32" y="60" width="177" height="123" rx="8" fill="#ffffff" stroke="#aabfc9"/>
+    <text class="role" x="120" y="85">Стек потока main</text>
+    <text class="small" x="120" y="111">Переменная</text>
+    <rect x="77" y="121" width="86" height="38" rx="5" fill="#eff5f8" stroke="#7193a5"/>
+    <text class="role" x="120" y="146">pool</text>
+
+    <rect x="308" y="60" width="250" height="155" rx="8" fill="#ffffff" stroke="#aabfc9"/>
+    <text class="role" x="433" y="86">Куча JVM</text>
+    <rect x="327" y="102" width="212" height="54" rx="7" fill="#e1f3e8" stroke="#378162"/>
+    <text class="role" x="433" y="126">Объект пула</text>
+    <text class="small" x="433" y="146">до двух worker</text>
+    <path class="arrow" d="M164 140 H325 M319 136 L325 140 L319 144"/>
+    <text class="small" x="256" y="129">ссылка</text>
+    <path class="arrow" d="M433 156 V171 M429 166 L433 171 L437 166"/>
+    <rect x="327" y="174" width="212" height="28" rx="5" fill="#f3f7f9" stroke="#aabfc9"/>
+    <text class="small" x="433" y="194">Очередь задач</text>
+
+    <text class="role" x="772" y="84">Рабочие потоки</text>
+    <path class="arrow" d="M540 129 H612 V114 H663 M657 110 L663 114 L657 118 M612 129 V176 H663 M657 172 L663 176 L657 180"/>
+    <rect x="668" y="96" width="219" height="42" rx="6" fill="#ffffff" stroke="#7193a5"/>
+    <text class="label" x="778" y="122">worker-1 · taskA.call()</text>
+    <rect x="668" y="155" width="219" height="42" rx="6" fill="#ffffff" stroke="#7193a5"/>
+    <text class="label" x="778" y="182">worker-2 · taskB.call()</text>
+  </g>
+
+  <path d="M32 265 H892 M312 282 V367 M606 282 V367" fill="none" stroke="#d3dfe4"/>
+  <path class="arrow" d="M886 261 L893 265 L886 269"/>
+  <g fill="#32627c">
+    <circle cx="34" cy="265" r="4"/><circle cx="332" cy="265" r="4"/><circle cx="626" cy="265" r="4"/>
+  </g>
+  <g>
+    <text class="role" x="33" y="297">Вход в try</text>
+    <text class="small" x="33" y="324">newFixedThreadPool(2) создаёт пул.</text>
+    <text class="small" x="33" y="348">Рабочих потоков пока нет.</text>
+    <text class="role" x="332" y="297">Два вызова submit</text>
+    <text class="small" x="332" y="324">Пул запускает worker для A,</text>
+    <text class="small" x="332" y="348">затем ещё одного для B.</text>
+    <text class="role" x="626" y="297">Выход из try</text>
+    <text class="small" x="626" y="324">close() ждёт завершения задач</text>
+    <text class="small" x="626" y="348">и остановки рабочих потоков.</text>
+  </g>
+</svg>

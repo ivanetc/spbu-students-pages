@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="420" viewBox="0 0 940 420" role="img" aria-labelledby="title description">
+<title id="title">Что видит читатель между двумя вызовами Progress</title>
+<desc id="description">Поток main читает 1 до учёта B. Внутри recordSaved после добавления B и до инкремента поля равны 1 и [A,B], но монитор всё это время у worker-2. После выхода worker-2 main читает [A,B] и соединяет его с прежним числом.</desc>
+<defs><linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient></defs>
+<rect x="1" y="1" width="938" height="418" rx="16" fill="#ffffff" stroke="#dce5ea" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, Arial, sans-serif" fill="#172b38">
+<path d="M32 29 H83" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+<text x="32" y="59" font-size="16" fill="#506575" text-anchor="start">время</text>
+<path d="M52 79 V388" fill="none" stroke="#506575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 388 L48 380 L56 380 Z" fill="#506575"/>
+<text x="202" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">main</text>
+<path d="M202 74 V375" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="495" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">Поля Progress</text>
+<path d="M495 74 V375" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="774" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-2</text>
+<path d="M774 74 V375" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="76" width="216" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="495.0" y="100" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">1 и [A]</text>
+<rect x="85" y="94" width="234" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="202.0" y="118" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">completed() → 1</text>
+<path d="M386 94 H357 V112 H321" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M321 112 L329 108 L329 116 Z" fill="#506575"/>
+<rect x="647" y="129" width="254" height="131" rx="8" fill="#eff6f8" stroke="#506575" stroke-width="1.5"/>
+<text x="774" y="152" font-size="17" fill="#172b38" text-anchor="middle" font-weight="650">держит монитор Progress</text>
+<text x="774" y="188" font-size="18" fill="#172b38" text-anchor="middle">добавляет B в список</text>
+<text x="774" y="239" font-size="20" fill="#172b38" text-anchor="middle">completed++</text>
+<rect x="387" y="157" width="216" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="495.0" y="180" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">1 и [A, B]</text>
+<text x="495.0" y="203" font-size="18" fill="#506575" text-anchor="middle">внутри recordSaved()</text>
+<path d="M646 185 H605" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M605 185 L613 181 L613 189 Z" fill="#506575"/>
+<rect x="387" y="226" width="216" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="495.0" y="250" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">2 и [A, B]</text>
+<path d="M646 244 H605" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M605 244 L613 240 L613 248 Z" fill="#506575"/>
+<text x="774" y="284" font-size="17" fill="#506575" text-anchor="middle">выходит из метода</text>
+<rect x="85" y="290" width="234" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="202.0" y="314" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">results() → [A, B]</text>
+<path d="M387 244 H366 V308 H321" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M321 308 L329 304 L329 312 Z" fill="#506575"/>
+<rect x="63" y="357" width="278" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="202.0" y="381" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">Готова 1 работа: A, B</text>
+</g>
+</svg>

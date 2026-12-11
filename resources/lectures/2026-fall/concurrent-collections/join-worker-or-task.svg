@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="421" viewBox="0 0 920 421" role="img" aria-labelledby="title description">
+  <title id="title">Оценка B уже готова, а main ждёт завершения worker-2</title>
+  <desc id="description">В этом запуске worker-1 занят работой A. Пока worker-2 проверяет B, main вызывает worker2.join(). После записи файла B.grade worker-2 публикует оценку в savedById, затем ждёт в take() следующую работу. Запись для B уже существует. Вызов join всё ещё не вернулся, поэтому main пока ничего не напечатал.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203744; }
+      .heading { font-size: 19px; font-weight: 600; }
+      .role { font-size: 21px; font-weight: 700; }
+      .action { font-size: 18px; font-weight: 600; }
+      .label { font-size: 16px; }
+      .guide { fill: none; stroke: #d7e1e6; stroke-width: 1.5; }
+      .arrow { fill: none; stroke: #366580; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="918" height="419" rx="14" fill="#ffffff" stroke="#cedbe1"/>
+  <g text-anchor="middle">
+    <text class="heading" x="460" y="31">Один возможный запуск. Работа A у worker-1, работа B у worker-2.</text>
+    <path class="guide" d="M20 49 H900"/>
+    <text class="label" x="38" y="84">время</text>
+    <path class="arrow" d="M38 99 V350 M33 342 L38 350 L43 342"/>
+    <text class="role" x="209" y="83">main</text>
+    <text class="role" x="481" y="83">worker-2</text>
+    <text class="role" x="769" y="83">savedById</text>
+    <path class="guide" d="M209 91 V352 M481 91 V350 M769 91 V350"/>
+
+    <rect x="86" y="109" width="246" height="51" rx="8" fill="#eff5f8" stroke="#819eaf"/>
+    <text class="action" x="209" y="131">worker2.join()</text>
+    <text class="label" x="209" y="151">ждёт завершения worker-2</text>
+    <path d="M209 162 V295" fill="none" stroke="#42728a" stroke-width="2.5" stroke-dasharray="6 6"/>
+
+    <rect x="354" y="109" width="254" height="51" rx="8" fill="#ffffff" stroke="#aabfc9"/>
+    <text class="action" x="481" y="131">take() вернул «B»</text>
+    <text class="label" x="481" y="151">читает B.txt</text>
+    <rect x="354" y="178" width="254" height="51" rx="8" fill="#ffffff" stroke="#aabfc9"/>
+    <text class="action" x="481" y="200">записал B.grade</text>
+    <text class="label" x="481" y="220">checkAndSave вернул Grade</text>
+    <rect x="354" y="249" width="254" height="35" rx="8" fill="#eef7f1" stroke="#378162"/>
+    <text class="action" x="481" y="272">savedById.put(id, grade)</text>
+
+    <rect x="648" y="109" width="242" height="51" rx="8" fill="#ffffff" stroke="#aabfc9"/>
+    <text class="action" x="769" y="131">Записи для B ещё нет</text>
+    <text class="label" x="769" y="151">get("B") вернул бы null</text>
+    <path class="arrow" d="M609 266 H643 M637 262 L643 266 L637 270"/>
+    <rect x="648" y="240" width="242" height="53" rx="8" fill="#e1f3e8" stroke="#378162"/>
+    <text class="action" x="769" y="262">«B» → Grade("B", 1)</text>
+    <text class="label" x="769" y="283">оценка доступна по ключу</text>
+
+    <rect x="86" y="304" width="246" height="53" rx="8" fill="#eff5f8" stroke="#819eaf"/>
+    <text class="action" x="209" y="326">ещё внутри join()</text>
+    <text class="label" x="209" y="347">до println не дошёл</text>
+    <rect x="354" y="304" width="254" height="53" rx="8" fill="#eff5f8" stroke="#819eaf"/>
+    <text class="action" x="481" y="326">снова в incoming.take()</text>
+    <text class="label" x="481" y="347">ждёт следующую работу</text>
+
+    <path class="guide" d="M20 373 H900"/>
+    <text class="heading" x="460" y="401">Проверка B закончилась. Поток, который её выполнил, продолжает работать.</text>
+  </g>
+</svg>

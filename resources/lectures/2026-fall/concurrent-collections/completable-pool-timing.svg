@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="484" viewBox="0 0 940 484" role="img" aria-labelledby="title description">
+  <title id="title">Кто выполняет проверку и продолжение, а кто ждёт</title>
+  <desc id="description">На общей слева направо шкале времени показаны два успешных запуска. В первом main зарегистрировал функцию до окончания проверки и ждёт в join. Worker сохраняет файл, завершает gradeB и выполняет лямбду. С готовностью lineB main продолжает работу. Во втором worker успевает дать оценку до thenApply. В таком запуске main сам формирует строку внутри thenApply, а join сразу возвращает её.</desc>
+  <rect x="1" y="1" width="938" height="482" rx="14" fill="#ffffff" stroke="#cedbe1" stroke-width="1.4"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <text x="470" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#203744">Одна проверка B и одна функция форматирования. Два возможных запуска</text>
+  <path d="M19 48 H921" fill="none" stroke="#dae4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="29" y="77" text-anchor="start" font-size="16" font-weight="400" fill="#496371">Время</text>
+  <path d="M112 72 H912" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M907 68 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="26" y="107" text-anchor="start" font-size="18" font-weight="650" fill="#203744">Пока main привязывает функцию, worker ещё проверяет B</text>
+  <text x="27" y="156" text-anchor="start" font-size="18" font-weight="650" fill="#203744">main</text>
+  <text x="27" y="224" text-anchor="start" font-size="18" font-weight="650" fill="#203744">worker</text>
+  <rect x="111" y="123" width="136" height="53" rx="7" fill="#edf4f7" stroke="#7599ac" stroke-width="1.4"/>
+  <text x="179.0" y="145" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">supplyAsync</text>
+  <text x="179.0" y="166" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">отправляет B</text>
+  <rect x="253" y="123" width="156" height="53" rx="7" fill="#ffffff" stroke="#aabdc6" stroke-width="1.4"/>
+  <text x="331.0" y="145" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">thenApply</text>
+  <text x="331.0" y="166" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">связывает шаги</text>
+  <rect x="419" y="123" width="323" height="53" rx="7" fill="#f5f8f9" stroke="#9db0ba" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="580.5" y="145" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">lineB.join()</text>
+  <text x="580.5" y="166" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">main ждёт готовую строку</text>
+  <rect x="761" y="123" width="154" height="53" rx="7" fill="#e4f4eb" stroke="#47886a" stroke-width="1.4"/>
+  <text x="838.0" y="145" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">печатает строку</text>
+  <text x="838.0" y="166" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">«Готово: B=1»</text>
+  <rect x="181" y="192" width="348" height="53" rx="7" fill="#edf4f7" stroke="#7599ac" stroke-width="1.4"/>
+  <text x="355.0" y="214" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">checkB.get()</text>
+  <text x="355.0" y="235" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">читает B.txt и сохраняет B.grade</text>
+  <rect x="545" y="192" width="198" height="53" rx="7" fill="#e4f4eb" stroke="#47886a" stroke-width="1.4"/>
+  <text x="644.0" y="214" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">вызывает лямбду</text>
+  <text x="644.0" y="235" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">формирует строку</text>
+  <path d="M181 176 V190 M177 184 l4 6 4-6" fill="none" stroke="#366783" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M530 219 H543" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M538 215 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M744 219 H751 V149 H758 M753 145 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="523" y="265" text-anchor="middle" font-size="15" font-weight="400" fill="#496371">оценка в gradeB</text>
+  <text x="745" y="265" text-anchor="middle" font-size="15" font-weight="400" fill="#496371">строка в lineB</text>
+  <path d="M19 280 H921" fill="none" stroke="#dae4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="26" y="310" text-anchor="start" font-size="18" font-weight="650" fill="#203744">Оценка готова ещё до вызова thenApply</text>
+  <text x="27" y="357" text-anchor="start" font-size="18" font-weight="650" fill="#203744">main</text>
+  <text x="27" y="426" text-anchor="start" font-size="18" font-weight="650" fill="#203744">worker</text>
+  <rect x="111" y="325" width="136" height="53" rx="7" fill="#edf4f7" stroke="#7599ac" stroke-width="1.4"/>
+  <text x="179.0" y="347" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">supplyAsync</text>
+  <text x="179.0" y="368" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">отправляет B</text>
+  <text x="383" y="357" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">ещё не дошёл до thenApply</text>
+  <rect x="545" y="325" width="198" height="53" rx="7" fill="#e4f4eb" stroke="#47886a" stroke-width="1.4"/>
+  <text x="644.0" y="347" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">thenApply</text>
+  <text x="644.0" y="368" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">main формирует строку</text>
+  <rect x="761" y="325" width="154" height="53" rx="7" fill="#ffffff" stroke="#aabdc6" stroke-width="1.4"/>
+  <text x="838.0" y="347" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">lineB.join()</text>
+  <text x="838.0" y="368" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">сразу есть строка</text>
+  <rect x="181" y="394" width="348" height="53" rx="7" fill="#edf4f7" stroke="#7599ac" stroke-width="1.4"/>
+  <text x="355.0" y="416" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">checkB.get()</text>
+  <text x="355.0" y="437" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">читает B.txt и сохраняет B.grade</text>
+  <path d="M181 378 V392 M177 386 l4 6 4-6" fill="none" stroke="#366783" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M530 420 H537 V351 H544 M539 347 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M744 351 H757" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M752 347 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="523" y="466" text-anchor="middle" font-size="15" font-weight="400" fill="#496371">оценка в gradeB</text>
+  </g>
+</svg>

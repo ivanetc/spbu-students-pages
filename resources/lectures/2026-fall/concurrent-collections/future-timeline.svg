@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="484" viewBox="0 0 940 484" role="img" aria-labelledby="title description">
+<title id="title">Получение B раньше A в одном возможном расписании</title>
+<desc id="description">Main отправляет A и B. Worker-1 продолжает проверку A. После сохранения B метод call возвращает оценку Grade. Её получает и печатает main. Позднее основной поток получает A=2.</desc>
+<defs><linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient></defs>
+<rect x="1" y="1" width="938" height="482" rx="16" fill="#ffffff" stroke="#dce5ea" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, Arial, sans-serif" fill="#172b38">
+<path d="M32 29 H83" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+<text x="32" y="59" font-size="16" fill="#506575" text-anchor="start">время</text>
+<path d="M52 79 V440" fill="none" stroke="#506575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 440 L48 432 L56 432 Z" fill="#506575"/>
+<text x="228" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">main</text>
+<path d="M228 74 V437" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="482" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-1</text>
+<path d="M482 74 V437" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="736" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-2</text>
+<path d="M736 74 V437" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="118" y="79" width="220" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="228.0" y="103" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">submit(taskA)</text>
+<rect x="118" y="125" width="220" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="228.0" y="149" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">submit(taskB)</text>
+<rect x="372" y="104" width="220" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="482.0" y="127" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">Проверка A</text>
+<text x="482.0" y="150" font-size="18" fill="#506575" text-anchor="middle">ещё выполняется</text>
+<path d="M339 97 H360 V127 H371" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M371 127 L363 131 L363 123 Z" fill="#506575"/>
+<rect x="626" y="178" width="220" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="736.0" y="202" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">Проверка B</text>
+<path d="M339 143 H352 V170 H614 V196 H625" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M625 196 L617 200 L617 192 Z" fill="#506575"/>
+<rect x="118" y="184" width="220" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="228.0" y="207" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">futureB.get()</text>
+<text x="228.0" y="230" font-size="18" fill="#506575" text-anchor="middle">main ждёт B</text>
+<path d="M228 242 V286" fill="none" stroke="#145e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M482 163 V369" fill="none" stroke="#145e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="626" y="247" width="220" height="57" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="736.0" y="270" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">B.grade сохранён</text>
+<text x="736.0" y="293" font-size="18" fill="#506575" text-anchor="middle">call() вернул Grade</text>
+<path d="M626 278 H351 V307 H339" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339 307 L347 303 L347 311 Z" fill="#506575"/>
+<rect x="118" y="288" width="220" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="228.0" y="312" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">печать B=1</text>
+<rect x="118" y="336" width="220" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="228.0" y="359" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">futureA.get()</text>
+<text x="228.0" y="382" font-size="18" fill="#506575" text-anchor="middle">main ждёт A</text>
+<rect x="372" y="373" width="220" height="57" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="482.0" y="396" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">A.grade сохранён</text>
+<text x="482.0" y="419" font-size="18" fill="#506575" text-anchor="middle">call() вернул Grade</text>
+<path d="M372 405 H359 V439 H339" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339 439 L347 435 L347 443 Z" fill="#506575"/>
+<rect x="118" y="421" width="220" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="228.0" y="445" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">печать A=2</text>
+</g>
+</svg>

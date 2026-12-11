@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="344" viewBox="0 0 940 344" role="img" aria-labelledby="title description">
+<title id="title">Потерянное обновление счётчика группы G</title>
+<desc id="description">Worker-1 и worker-2 читают 0 и готовят 1. Каждый записывает 1. Итоговое значение 1 после двух сохранений.</desc>
+<defs><linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient></defs>
+<rect x="1" y="1" width="938" height="342" rx="16" fill="#ffffff" stroke="#dce5ea" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, Arial, sans-serif" fill="#172b38">
+<path d="M32 29 H83" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+<text x="32" y="59" font-size="16" fill="#506575" text-anchor="start">время</text>
+<path d="M52 79 V306" fill="none" stroke="#506575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 306 L48 298 L56 298 Z" fill="#506575"/>
+<text x="219" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-1</text>
+<path d="M219 74 V298" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="470" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">groupCounts[G]</text>
+<path d="M470 74 V298" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="721" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-2</text>
+<path d="M721 74 V298" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="133" y="99" width="172" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="219.0" y="123" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">get → 0</text>
+<rect x="635" y="137" width="172" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="721.0" y="161" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">get → 0</text>
+<rect x="133" y="183" width="172" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="219.0" y="207" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">put(1)</text>
+<rect x="635" y="221" width="172" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="721.0" y="245" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">put(1)</text>
+<rect x="403" y="76" width="134" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="470.0" y="100" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">0</text>
+<path d="M403 94 H365 V117 H306" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M306 117 L314 113 L314 121 Z" fill="#506575"/>
+<path d="M537 94 H568 V155 H634" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M634 155 L626 159 L626 151 Z" fill="#506575"/>
+<path d="M305 201 H402" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M402 201 L394 205 L394 197 Z" fill="#506575"/>
+<rect x="403" y="184" width="134" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="470.0" y="208" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">0 → 1</text>
+<path d="M635 239 H537" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M537 239 L545 235 L545 243 Z" fill="#506575"/>
+<rect x="403" y="222" width="134" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="470.0" y="246" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">1 → 1</text>
+<rect x="335" y="281" width="270" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="470.0" y="305" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">Группа G · 1 из 2</text>
+</g>
+</svg>

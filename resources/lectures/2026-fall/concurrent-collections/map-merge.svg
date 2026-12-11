@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="383" viewBox="0 0 940 383" role="img" aria-labelledby="title description">
+<title id="title">Два вызова merge для ключа G</title>
+<desc id="description">В примере оба обновления приходят к одному узлу цепочки. Первый worker удерживает монитор и пишет 1. Второй затем получает монитор, читает 1 и пишет 2.</desc>
+<defs><linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient></defs>
+<rect x="1" y="1" width="938" height="381" rx="16" fill="#ffffff" stroke="#dce5ea" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, Arial, sans-serif" fill="#172b38">
+<path d="M32 29 H83" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+<text x="32" y="59" font-size="16" fill="#506575" text-anchor="start">время</text>
+<path d="M52 79 V344" fill="none" stroke="#506575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 344 L48 336 L56 336 Z" fill="#506575"/>
+<text x="213" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-1</text>
+<path d="M213 74 V332" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="471" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">bucket с ключом G</text>
+<path d="M471 74 V332" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="730" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-2</text>
+<path d="M730 74 V332" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="379" y="79" width="184" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="471.0" y="103" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">G → 0</text>
+<rect x="95" y="119" width="236" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="213.0" y="142" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">merge(G, 1, sum)</text>
+<text x="213.0" y="165" font-size="18" fill="#506575" text-anchor="middle">захватывает монитор</text>
+<rect x="611" y="156" width="238" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="730.0" y="179" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">merge(G, 1, sum)</text>
+<text x="730.0" y="202" font-size="18" fill="#506575" text-anchor="middle">ждёт тот же монитор</text>
+<rect x="379" y="192" width="184" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="471.0" y="216" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">G → 1</text>
+<path d="M331 151 H355 V210 H378" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M378 210 L370 214 L370 206 Z" fill="#506575"/>
+<rect x="95" y="230" width="236" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="213.0" y="254" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">монитор свободен</text>
+<path d="M331 248 H610" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M610 248 L602 252 L602 244 Z" fill="#506575"/>
+<rect x="611" y="230" width="238" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="730.0" y="253" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">захватывает монитор</text>
+<text x="730.0" y="276" font-size="18" fill="#506575" text-anchor="middle">читает значение 1</text>
+<path d="M611 275 H585 V318 H564" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M564 318 L572 314 L572 322 Z" fill="#506575"/>
+<rect x="379" y="300" width="184" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="471.0" y="324" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">G → 2</text>
+</g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="421" viewBox="0 0 880 421" role="img" aria-labelledby="title description">
+  <title id="title">Начальная и предельная ёмкость двух очередей в OpenJDK 21</title>
+  <desc id="description">В конструкторы передали 1, в обе очереди положили 18. У ArrayDeque физически две ячейки, вторая пуста. Вызов offer(19) возвращает true после расширения до шести ячеек. В новом массиве за четырьмя пустыми ячейками лежат 18 и 19. У ArrayBlockingQueue единственная ячейка занята, и offer(19) возвращает false. Последующий put(19) ждёт, пока журнал не заберёт 18, и использует эту же ячейку.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203744; }
+      .heading { font-size: 19px; font-weight: 600; }
+      .type { font-size: 22px; font-weight: 700; }
+      .label { font-size: 17px; }
+      .note { font-size: 16px; }
+      .value { font-size: 18px; font-weight: 600; text-anchor: middle; }
+      .call { font-size: 18px; font-weight: 600; }
+      .grid { fill: none; stroke: #76909e; }
+      .rule { fill: none; stroke: #d3dfe4; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="419" rx="14" fill="#ffffff" stroke="#cedbe1"/>
+  <text class="heading" x="440" y="33" text-anchor="middle">В каждой очереди одно показание — 18. Журнал ещё его не забрал.</text>
+  <path class="rule" d="M18 51 H862 M438 65 V175 M438 230 V392"/>
+
+  <g aria-label="Исходные массивы">
+    <text class="type" x="29" y="84">new ArrayDeque&lt;&gt;(1)</text>
+    <text class="label" x="29" y="112">Начальная ёмкость — одно показание.</text>
+    <rect x="29" y="128" width="100" height="35" rx="4" fill="#ffffff" stroke="#76909e"/>
+    <path d="M33 129 H79 V162 H33 Q30 162 30 159 V132 Q30 129 33 129 Z" fill="#eaf2f6"/>
+    <path class="grid" d="M79 128 V163"/>
+    <text class="value" x="54" y="152">18</text>
+    <path d="M109 145 H146" stroke="#7894a2" fill="none"/>
+    <circle cx="109" cy="145" r="2.5" fill="#7894a2"/>
+    <text class="note" x="153" y="151">Пустая ячейка кольцевого массива</text>
+
+    <text class="type" x="460" y="84">new ArrayBlockingQueue&lt;&gt;(1)</text>
+    <text class="label" x="460" y="112">Предельная ёмкость — одно показание.</text>
+    <rect x="460" y="128" width="50" height="35" rx="4" fill="#eaf2f6" stroke="#76909e"/>
+    <text class="value" x="485" y="152">18</text>
+    <text class="note" x="530" y="151">Единственная ячейка занята.</text>
+  </g>
+
+  <rect x="18" y="183" width="844" height="38" rx="6" fill="#eff5f8" stroke="#d4e0e6"/>
+  <text class="call" x="440" y="208" text-anchor="middle">Термометр вызывает offer(19) в обоих случаях</text>
+
+  <g aria-label="Массивы после вызова offer">
+    <text class="label" x="29" y="250">Массив вырос с 2 до 6 ячеек</text>
+    <rect x="29" y="263" width="300" height="35" rx="4" fill="#ffffff" stroke="#76909e"/>
+    <rect x="229" y="264" width="50" height="33" fill="#eaf2f6"/>
+    <path d="M279 263 H325 Q329 263 329 267 V294 Q329 298 325 298 H279 Z" fill="#def2e7" stroke="#277350"/>
+    <path class="grid" d="M79 263 V298 M129 263 V298 M179 263 V298 M229 263 V298"/>
+    <text class="value" x="254" y="287">18</text>
+    <text class="value" x="304" y="287">19</text>
+    <text class="call" x="29" y="328">offer(19) → true</text>
+
+    <text class="label" x="460" y="250">Прежний массив из 1 ячейки</text>
+    <rect x="460" y="263" width="50" height="35" rx="4" fill="#eaf2f6" stroke="#76909e"/>
+    <text class="value" x="485" y="287">18</text>
+    <text class="note" x="530" y="286">19 осталось у термометра.</text>
+    <text class="call" x="460" y="328">offer(19) → false</text>
+  </g>
+
+  <path class="rule" d="M28 344 H409 M459 344 H851"/>
+  <text class="note" x="29" y="372">В очереди уже оба показания.</text>
+  <text class="note" x="29" y="396">Журнал заберёт сначала 18, затем 19.</text>
+  <text class="note" x="460" y="372">Если теперь вызвать put(19), термометр подождёт.</text>
+  <text class="note" x="460" y="396">Журнал заберёт 18, и put запишет 19 в ту же ячейку.</text>
+</svg>

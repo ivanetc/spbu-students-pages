@@ -12,7 +12,8 @@
 * [Лекция 8. Функциональные интерфейсы, лямбды, Stream API и Optional](/lectures/autumn/lecture_08.html)
 * [Лекция 9. Исключения и работа с файлами в Java](/lectures/autumn/lecture_09.html)
 * [Лекция 10. Многопоточность и синхронизация в Java](/lectures/autumn/lecture_10.html)
-* [Лекция 11. Компиляция Java-программы, устройство памяти JVM и Garbage Collector](/lectures/autumn/lecture_11.html)
+* [Лекция 11. Конкурентные коллекции и асинхронные задачи в Java](/lectures/autumn/lecture_11.html)
+* [Лекция 12. Компиляция Java-программы, устройство памяти JVM и Garbage Collector](/lectures/autumn/lecture_12.html)
 
 
 ### Весенний семестр. Основы разработки серверных компонент

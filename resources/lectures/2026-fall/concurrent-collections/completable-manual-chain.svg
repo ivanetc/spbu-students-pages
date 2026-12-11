@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="283" viewBox="0 0 940 283" role="img" aria-labelledby="title description">
+  <title id="title">Как завершается цепочка без пула</title>
+  <desc id="description">После new и thenApply в gradeB ещё нет оценки, а в lineB ещё нет строки. В этом однопоточном примере при вызове complete поток main передаёт Grade функции. Её строка становится результатом lineB. Последующий join возвращается без ожидания.</desc>
+  <rect x="1" y="1" width="938" height="281" rx="14" fill="#ffffff" stroke="#cedbe1" stroke-width="1.4"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <text x="470" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#203744">Один поток main. От регистрации функции до готовой строки</text>
+  <path d="M18 49 H922" fill="none" stroke="#dae4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="29" y="93" text-anchor="start" font-size="17" font-weight="650" fill="#203744">После new</text>
+  <text x="29" y="116" text-anchor="start" font-size="17" font-weight="650" fill="#203744">и thenApply</text>
+  <text x="29" y="172" text-anchor="start" font-size="17" font-weight="650" fill="#203744">Внутри</text>
+  <text x="29" y="195" text-anchor="start" font-size="17" font-weight="650" fill="#203744">complete(…)</text>
+  <rect x="197" y="75" width="196" height="53" rx="7" fill="#f5f8f9" stroke="#9db0ba" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="295.0" y="97" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">gradeB</text>
+  <text x="295.0" y="118" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">оценки пока нет</text>
+  <path d="M395 102 H437" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M432 98 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="441" y="75" width="206" height="53" rx="7" fill="#f5f8f9" stroke="#9db0ba" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="544.0" y="97" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">Функция</text>
+  <text x="544.0" y="118" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">привязана к gradeB</text>
+  <path d="M649 102 H691" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M686 98 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="696" y="75" width="213" height="53" rx="7" fill="#f5f8f9" stroke="#9db0ba" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="802.5" y="97" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">lineB</text>
+  <text x="802.5" y="118" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">строки пока нет</text>
+  <path d="M26 145 H914" fill="none" stroke="#dae4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="197" y="156" width="196" height="53" rx="7" fill="#e4f4eb" stroke="#47886a" stroke-width="1.4"/>
+  <text x="295.0" y="178" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">gradeB</text>
+  <text x="295.0" y="199" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">Grade("B", 1)</text>
+  <path d="M395 183 H437" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M432 179 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="441" y="156" width="206" height="53" rx="7" fill="#edf4f7" stroke="#7599ac" stroke-width="1.4"/>
+  <text x="544.0" y="178" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">Лямбда в main</text>
+  <text x="544.0" y="199" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">добавляет «Готово: »</text>
+  <path d="M649 183 H691" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M686 179 l5 4 -5 4" fill="none" stroke="#366783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="696" y="156" width="213" height="53" rx="7" fill="#e4f4eb" stroke="#47886a" stroke-width="1.4"/>
+  <text x="802.5" y="178" text-anchor="middle" font-size="18" font-weight="650" fill="#203744">lineB</text>
+  <text x="802.5" y="199" text-anchor="middle" font-size="16" font-weight="400" fill="#496371">«Готово: B=1»</text>
+  <path d="M26 228 H914" fill="none" stroke="#dae4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="29" y="260" text-anchor="start" font-size="18" font-weight="650" fill="#203744">lineB.join()</text>
+  <text x="197" y="260" text-anchor="start" font-size="17" font-weight="400" fill="#203744">main сразу получает «Готово: B=1». К этому моменту строка уже готова.</text>
+  </g>
+</svg>

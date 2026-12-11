@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="417" viewBox="0 0 940 417" role="img" aria-labelledby="title description">
+<title id="title">CAS с повтором при одновременном увеличении</title>
+<desc id="description">Оба worker читают 0. Первый CAS меняет 0 на 1. Второй с ожиданием 0 возвращает false. После повторного чтения второй меняет 1 на 2.</desc>
+<defs><linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient></defs>
+<rect x="1" y="1" width="938" height="415" rx="16" fill="#ffffff" stroke="#dce5ea" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, Arial, sans-serif" fill="#172b38">
+<path d="M32 29 H83" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+<text x="32" y="59" font-size="16" fill="#506575" text-anchor="start">время</text>
+<path d="M52 79 V371" fill="none" stroke="#506575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 371 L48 363 L56 363 Z" fill="#506575"/>
+<text x="216" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-1</text>
+<path d="M216 74 V367" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="469" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">completed</text>
+<path d="M469 74 V367" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="731" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-2</text>
+<path d="M731 74 V367" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="406" y="78" width="126" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="469.0" y="102" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">0</text>
+<rect x="100" y="91" width="232" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="216.0" y="115" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">get() → 0</text>
+<rect x="615" y="117" width="232" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="731.0" y="141" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">get() → 0</text>
+<rect x="100" y="155" width="232" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="216.0" y="179" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">CAS(0, 1) → true</text>
+<path d="M332 173 H405" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M405 173 L397 177 L397 169 Z" fill="#506575"/>
+<rect x="406" y="155" width="126" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="469.0" y="179" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">0 → 1</text>
+<rect x="615" y="211" width="232" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="731.0" y="235" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">CAS(0, 1) → false</text>
+<path d="M532 229 H615" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615 229 L607 233 L607 225 Z" fill="#506575"/>
+<rect x="406" y="211" width="126" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="469.0" y="235" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">1</text>
+<rect x="615" y="264" width="232" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="731.0" y="288" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">get() → 1</text>
+<rect x="615" y="318" width="232" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="731.0" y="342" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">CAS(1, 2) → true</text>
+<path d="M615 336 H532" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M532 336 L540 332 L540 340 Z" fill="#506575"/>
+<rect x="406" y="318" width="126" height="36" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="469.0" y="342" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">1 → 2</text>
+</g>
+</svg>

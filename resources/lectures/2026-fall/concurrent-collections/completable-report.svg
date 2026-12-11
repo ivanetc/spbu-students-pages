@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="391" viewBox="0 0 920 391" role="img" aria-labelledby="title description">
+  <title id="title">От проверки B до строки отчёта в CompletableFuture</title>
+  <desc id="description">Два исхода одной цепочки. Слева worker сохраняет B.grade, в gradeB появляется оценка B=1, а функция thenApply формирует строку для lineB. Справа файл B.txt отсутствует. Ошибка проверки передаётся из gradeB в lineB, минуя функцию форматирования. Main получает строку через join или обрабатывает исключение с причиной NoSuchFileException.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203744; }
+      .head { font-size: 19px; font-weight: 700; }
+      .label { font-size: 17px; }
+      .sub { font-size: 16px; }
+      .ref { fill: none; stroke: #426c82; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="918" height="389" rx="14" fill="#ffffff" stroke="#cfdae0"/>
+  <g text-anchor="middle">
+    <text class="head" x="354" y="35">В B.txt одна непустая строка</text>
+    <text class="head" x="722" y="35">Файла B.txt нет</text>
+    <path d="M17 53 H903 M536 65 V368" fill="none" stroke="#d4dfe4"/>
+    <text class="label" x="354" y="82">Worker сохранил B.grade.</text>
+    <text class="label" x="722" y="82">Чтение B.txt завершилось ошибкой.</text>
+
+    <rect x="196" y="103" width="316" height="51" rx="7" fill="#eff5f8" stroke="#82a2b3"/>
+    <text class="head" x="354" y="135">Grade("B", 1)</text>
+    <rect x="560" y="103" width="325" height="51" rx="7" fill="#f3f5f6" stroke="#9eadb5"/>
+    <text class="label" x="722" y="126">Ошибка проверки</text>
+    <text class="sub" x="722" y="146">Причина — NoSuchFileException</text>
+
+    <path class="ref" d="M354 155 V178 M350 172 L354 178 L358 172"/>
+    <rect x="196" y="181" width="316" height="42" rx="7" fill="#ffffff" stroke="#9aafb9"/>
+    <text class="label" x="354" y="208">"Готово: " + grade.asLine()</text>
+    <path class="ref" d="M354 224 V249 M350 243 L354 249 L358 243"/>
+    <text class="sub" x="704" y="207">Функция не вызывается</text>
+    <path class="ref" d="M857 155 V249 M853 243 L857 249 L861 243"/>
+
+    <rect x="196" y="252" width="316" height="43" rx="7" fill="#e1f3e8" stroke="#378162"/>
+    <text class="head" x="354" y="279">«Готово: B=1»</text>
+    <rect x="560" y="252" width="325" height="43" rx="7" fill="#f3f5f6" stroke="#9eadb5"/>
+    <text class="label" x="722" y="279">Ошибка с той же причиной</text>
+
+    <path class="ref" d="M354 296 V315 M350 309 L354 315 L358 309 M722 296 V315 M718 309 L722 315 L726 309"/>
+    <text class="label" x="354" y="340">join() возвращает строку.</text>
+    <text class="sub" x="354" y="364">main выводит строку в консоль.</text>
+    <text class="label" x="722" y="340">join() выбрасывает CompletionException.</text>
+    <text class="sub" x="722" y="364">main печатает причину в catch.</text>
+  </g>
+  <g>
+    <text class="label" x="27" y="82">Проверка</text>
+    <text class="head" x="27" y="127">gradeB</text>
+    <text class="sub" x="27" y="147">результат проверки</text>
+    <text class="head" x="27" y="207">thenApply</text>
+    <text class="head" x="27" y="270">lineB</text>
+    <text class="sub" x="27" y="290">результат для отчёта</text>
+    <text class="head" x="27" y="342">main</text>
+  </g>
+</svg>

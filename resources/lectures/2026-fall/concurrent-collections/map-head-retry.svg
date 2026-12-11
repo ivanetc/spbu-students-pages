@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="520" viewBox="0 0 940 520" role="img" aria-labelledby="title description">
+<title id="title">Как put переходит с монитора R на монитор B</title>
+<desc id="description">Worker-1 сохранил ссылку на R и ждёт входа в synchronized по этой ссылке. Worker-2 удаляет R и отпускает монитор R. Worker-1 получает его, обнаруживает B в ячейке и уходит без записи. В том же вызове put он перечитывает ссылку, берёт монитор B и обновляет оценку.</desc>
+<defs><linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient></defs>
+<rect x="1" y="1" width="938" height="518" rx="16" fill="#ffffff" stroke="#dce5ea" stroke-width="2"/>
+<g font-family="system-ui, -apple-system, Arial, sans-serif" fill="#172b38">
+<path d="M32 29 H83" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+<text x="32" y="59" font-size="16" fill="#506575" text-anchor="start">время</text>
+<path d="M52 79 V483" fill="none" stroke="#506575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 483 L48 475 L56 475 Z" fill="#506575"/>
+<text x="222" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-1</text>
+<path d="M222 74 V480" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="485" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">bucket 2</text>
+<path d="M485 74 V480" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="744" y="58" font-size="22" fill="#172b38" text-anchor="middle" font-weight="650">worker-2</text>
+<path d="M744 74 V376" fill="none" stroke="#dce5ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="383" y="76" width="204" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="485.0" y="100" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">R → B</text>
+<rect x="97" y="94" width="250" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="222.0" y="117" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">put(&quot;B&quot;, newGradeB)</text>
+<text x="222.0" y="140" font-size="18" fill="#506575" text-anchor="middle">сохранил ссылку на R</text>
+<path d="M383 94 H366 V118 H347" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M347 118 L355 114 L355 122 Z" fill="#506575"/>
+<rect x="614" y="138" width="260" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="744.0" y="161" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">remove(&quot;R&quot;)</text>
+<text x="744.0" y="184" font-size="18" fill="#506575" text-anchor="middle">захватил монитор R</text>
+<rect x="97" y="168" width="250" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="222.0" y="192" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">ожидает входа по R</text>
+<path d="M222 205 V272" fill="none" stroke="#145e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="383" y="195" width="204" height="57" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.5"/>
+<text x="485.0" y="218" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">B</text>
+<text x="485.0" y="241" font-size="18" fill="#506575" text-anchor="middle">новый первый узел</text>
+<path d="M615 178 H602 V220 H587" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M587 220 L595 216 L595 224 Z" fill="#506575"/>
+<rect x="614" y="245" width="260" height="36" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="744.0" y="269" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">освободил монитор R</text>
+<path d="M614 263 H579 V293 H347" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M347 293 L355 289 L355 297 Z" fill="#506575"/>
+<rect x="97" y="272" width="250" height="57" rx="8" fill="#fff" stroke="#bfcdd5" stroke-width="1.5"/>
+<text x="222.0" y="295" font-size="21" fill="#172b38" text-anchor="middle" font-weight="650">захватил монитор R</text>
+<text x="222.0" y="318" font-size="18" fill="#506575" text-anchor="middle">в ячейке уже B ≠ R</text>
+<path d="M383 221 H365 V318 H347" fill="none" stroke="#506575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M347 318 L355 314 L355 322 Z" fill="#506575"/>
+<rect x="83" y="350" width="278" height="53" rx="8" fill="#ffffff" stroke="#adc1cc" stroke-width="1.4"/>
+<text x="222" y="372" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">освободил монитор R</text>
+<text x="222" y="393" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">перечитал ячейку → B</text>
+<path d="M222 329 V348 M218 342 l4 6 4-6" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="83" y="430" width="278" height="53" rx="8" fill="#edf4f8" stroke="#59839a" stroke-width="1.4"/>
+<text x="222" y="452" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">захватил монитор B</text>
+<text x="222" y="473" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">проверил, что B первый</text>
+<path d="M222 403 V429 M218 423 l4 6 4-6" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 456 H397 M391 452 L397 456 l-6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="402" y="430" width="265" height="53" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.4"/>
+<text x="534" y="452" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">обновил оценку B</text>
+<text x="534" y="473" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">пока держит монитор B</text>
+</g>
+</svg>

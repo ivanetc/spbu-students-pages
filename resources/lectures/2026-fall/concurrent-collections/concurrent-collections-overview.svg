@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1036" height="512" viewBox="0 0 1036 512" role="img" aria-labelledby="title description">
+<title id="title">Конкурентные коллекции Java 21. От интерфейсов к классам</title>
+<desc id="description">Стрелки направлены вниз. Iterable и Collection ведут к очередям, спискам и множествам. У Queue две реализации на схеме. Ветвь Map справа отдельная. В нижнем ряду пять конкретных классов с их поведением.</desc>
+<rect x="1" y="1" width="1034" height="510" rx="16" fill="#ffffff" stroke="#d4dfe4"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<path d="M826 88 V491" stroke="#d7e1e6" stroke-width="1.3"/>
+<rect x="22" y="25" width="17" height="14" rx="3" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="48" y="38" text-anchor="start" font-size="15.5" font-weight="500" fill="#172c3a">Интерфейс</text>
+<rect x="22" y="51" width="17" height="14" rx="3" fill="#eaf6ef" stroke="#237458" stroke-width="1.5"/>
+<text x="48" y="64" text-anchor="start" font-size="15.5" font-weight="500" fill="#172c3a">Класс</text>
+<path d="M478 71 V94" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M473.5 91 L478 99 L482.5 91 Z" fill="#286486"/>
+<path d="M478 154 V169 M209 169 H717" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M209 169 V180" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M204.5 177 L209 185 L213.5 177 Z" fill="#286486"/>
+<path d="M510 169 V180" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M505.5 177 L510 185 L514.5 177 Z" fill="#286486"/>
+<path d="M717 169 V180" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M712.5 177 L717 185 L721.5 177 Z" fill="#286486"/>
+<path d="M187 240 V255 H109 V264" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M104.5 261 L109 269 L113.5 261 Z" fill="#286486"/>
+<path d="M231 240 V255 H312 V429" stroke="#237458" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M307.5 426 L312 434 L316.5 426 Z" fill="#237458"/>
+<path d="M109 324 V429" stroke="#237458" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M104.5 426 L109 434 L113.5 426 Z" fill="#237458"/>
+<path d="M510 240 V264" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M505.5 261 L510 269 L514.5 261 Z" fill="#286486"/>
+<path d="M510 324 V429" stroke="#237458" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M505.5 426 L510 434 L514.5 426 Z" fill="#237458"/>
+<path d="M717 240 V264" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M712.5 261 L717 269 L721.5 261 Z" fill="#286486"/>
+<path d="M717 324 V346" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M712.5 343 L717 351 L721.5 343 Z" fill="#286486"/>
+<path d="M717 406 V429" stroke="#237458" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M712.5 426 L717 434 L721.5 426 Z" fill="#237458"/>
+<path d="M930 154 V264" stroke="#286486" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M925.5 261 L930 269 L934.5 261 Z" fill="#286486"/>
+<path d="M930 324 V429" stroke="#237458" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M925.5 426 L930 434 L934.5 426 Z" fill="#237458"/>
+<rect x="383.0" y="17" width="190" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="478" y="39" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">Iterable&lt;E&gt;</text>
+<text x="478" y="60" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">iterator()</text>
+<rect x="383.0" y="100" width="190" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="478" y="122" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">Collection&lt;E&gt;</text>
+<text x="478" y="143" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">add(e), size()</text>
+<rect x="841.0" y="100" width="178" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="930" y="122" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">Map&lt;K, V&gt;</text>
+<text x="930" y="143" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">get(k), put(k, v)</text>
+<rect x="127.0" y="186" width="164" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="209" y="208" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">Queue&lt;E&gt;</text>
+<text x="209" y="229" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">offer(e), poll()</text>
+<rect x="408.0" y="186" width="204" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="510" y="208" text-anchor="middle" font-size="15.8" font-weight="650" fill="#172c3a">SequencedCollection&lt;E&gt;</text>
+<text x="510" y="229" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">getFirst(), getLast()</text>
+<rect x="641.0" y="186" width="152" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="717" y="208" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">Set&lt;E&gt;</text>
+<text x="717" y="229" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">add(e)</text>
+<rect x="18.0" y="270" width="182" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="109" y="292" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">BlockingQueue&lt;E&gt;</text>
+<text x="109" y="313" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">put(e), take()</text>
+<rect x="428.0" y="270" width="164" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="510" y="292" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">List&lt;E&gt;</text>
+<text x="510" y="313" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">get(i), add(e)</text>
+<rect x="635.0" y="270" width="164" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="717" y="292" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">SortedSet&lt;E&gt;</text>
+<text x="717" y="313" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">first(), last()</text>
+<rect x="635.0" y="352" width="164" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="717" y="374" text-anchor="middle" font-size="17.4" font-weight="650" fill="#172c3a">NavigableSet&lt;E&gt;</text>
+<text x="717" y="395" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">higher(e)</text>
+<rect x="839.0" y="270" width="182" height="54" rx="9" fill="#eef5f9" stroke="#286486" stroke-width="1.5"/>
+<text x="930" y="292" text-anchor="middle" font-size="15.8" font-weight="650" fill="#172c3a">ConcurrentMap&lt;K, V&gt;</text>
+<text x="930" y="313" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">putIfAbsent(k, v)</text>
+<rect x="14.0" y="435" width="190" height="60" rx="9" fill="#eaf6ef" stroke="#237458" stroke-width="1.5"/>
+<text x="109" y="459" text-anchor="middle" font-size="15.8" font-weight="650" fill="#172c3a">ArrayBlockingQueue</text>
+<text x="109" y="481" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">FIFO, ёмкость задана</text>
+<rect x="214.0" y="435" width="196" height="60" rx="9" fill="#eaf6ef" stroke="#237458" stroke-width="1.5"/>
+<text x="312" y="459" text-anchor="middle" font-size="15.8" font-weight="650" fill="#172c3a">ConcurrentLinkedQueue</text>
+<text x="312" y="481" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">FIFO, без лимита ёмкости</text>
+<rect x="418.0" y="435" width="184" height="60" rx="9" fill="#eaf6ef" stroke="#237458" stroke-width="1.5"/>
+<text x="510" y="459" text-anchor="middle" font-size="15.8" font-weight="650" fill="#172c3a">CopyOnWriteArrayList</text>
+<text x="510" y="481" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">итератор по снимку</text>
+<rect x="621.0" y="435" width="192" height="60" rx="9" fill="#eaf6ef" stroke="#237458" stroke-width="1.5"/>
+<text x="717" y="459" text-anchor="middle" font-size="15.8" font-weight="650" fill="#172c3a">ConcurrentSkipListSet</text>
+<text x="717" y="481" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">обход по возрастанию</text>
+<rect x="836.0" y="435" width="188" height="60" rx="9" fill="#eaf6ef" stroke="#237458" stroke-width="1.5"/>
+<text x="930" y="459" text-anchor="middle" font-size="15.8" font-weight="650" fill="#172c3a">ConcurrentHashMap</text>
+<text x="930" y="481" text-anchor="middle" font-size="15.5" font-weight="400" fill="#405866">merge() по одному ключу</text>
+</g>
+</svg>

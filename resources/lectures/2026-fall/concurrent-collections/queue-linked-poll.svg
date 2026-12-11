@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="345" viewBox="0 0 880 345" role="img" aria-labelledby="title description">
+  <title id="title">Приостановка читателя перед poll()</title>
+  <desc id="description">Изначально обе очереди пусты. Поток журнала приостановлен перед poll(). Слева журнал уже держит общий монитор. Термометр ждёт, а журнал, продолжив работу, получает null. Справа термометр за время паузы добавляет два узла, 18 и 19. Журнал получит 18, затем 19 и null.</desc>
+  <defs><style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #203744; }
+    .heading { font-size: 19px; font-weight: 600; }
+    .type { font-size: 22px; font-weight: 700; }
+    .label { font-size: 17px; }
+    .small { font-size: 16px; }
+    .method { font-family: Menlo, Consolas, monospace; font-size: 16px; }
+    .value { font-size: 18px; font-weight: 600; }
+  </style></defs>
+  <rect x="1" y="1" width="878" height="343" rx="14" fill="#ffffff" stroke="#cedbe1"/>
+  <text class="heading" x="440" y="33" text-anchor="middle">Журнал приостановился перед poll(). Успеет ли термометр передать 18 и 19?</text>
+  <path d="M18 51 H862 M438 66 V325" fill="none" stroke="#cbd8de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="type" x="29" y="86" text-anchor="start">ArrayDeque</text>
+  <text class="label" x="29" y="113" text-anchor="start">Оба потока используют один монитор</text>
+  <text class="type" x="460" y="86" text-anchor="start">ConcurrentLinkedQueue</text>
+  <text class="label" x="460" y="113" text-anchor="start">Потоки вызывают offer и poll напрямую</text>
+  <rect x="29" y="134" width="392" height="99" rx="9" fill="#f1f6f8" stroke="#96acb7"/>
+  <rect x="460" y="134" width="392" height="99" rx="9" fill="#f1f6f8" stroke="#96acb7"/>
+  <path d="M48 150 v-4 a4 4 0 0 1 8 0 v4" fill="none" stroke="#32627c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="45" y="150" width="14" height="10" rx="2" fill="#f1f6f8" stroke="#32627c"/>
+  <text class="label" x="68" y="160" text-anchor="start">Монитор у журнала</text>
+  <path d="M49 184 v13 M55 184 v13" fill="none" stroke="#516875" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="label" x="68" y="196" text-anchor="start">Термометр ждёт перед offer(18).</text>
+  <text class="small" x="68" y="218" text-anchor="start">Очередь пока пуста.</text>
+  <path d="M477 156 l4 4 9-11" fill="none" stroke="#277350" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="label" x="500" y="161" text-anchor="start">offer(18) и offer(19) завершились.</text>
+  <text class="label" x="477" y="207" text-anchor="start">Начало</text>
+  <path d="M546 201 H573 M568 197 l5 4 -5 4" fill="none" stroke="#32627c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="579" y="184" width="45" height="32" rx="5" fill="#ffffff" stroke="#7894a2"/>
+  <text class="value" x="601.5" y="206" text-anchor="middle">18</text>
+  <path d="M628 201 H650 M645 197 l5 4 -5 4" fill="none" stroke="#32627c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="656" y="184" width="45" height="32" rx="5" fill="#def2e7" stroke="#277350"/>
+  <text class="value" x="678.5" y="206" text-anchor="middle">19</text>
+  <text class="small" x="29" y="265" text-anchor="start">Когда журнал продолжит работу</text>
+  <text class="small" x="460" y="265" text-anchor="start">Когда журнал продолжит работу</text>
+  <text class="method" x="29" y="290" text-anchor="start">poll() → null</text>
+  <text class="method" x="460" y="290" text-anchor="start">poll() → 18</text>
+  <text class="small" x="29" y="319" text-anchor="start">После выхода из монитора очередь пополнится.</text>
+  <text class="small" x="460" y="319" text-anchor="start">Следующие два poll() вернут 19 и null.</text>
+</svg>

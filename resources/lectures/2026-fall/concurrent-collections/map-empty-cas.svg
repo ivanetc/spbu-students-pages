@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="421" viewBox="0 0 940 421" role="img" aria-labelledby="title description">
+<title id="title">CAS при первой вставке в пустой bucket</title>
+<desc id="description">Только один CAS меняет null на ссылку. Второй поток видит false, а его put добавляет второй ключ в цепочку под монитором R. Оба put возвращают null.</desc>
+<rect x="1" y="1" width="938" height="419" rx="16" stroke="#dce5ea" fill="#ffffff" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="470" y="32" text-anchor="middle" font-size="21" font-weight="600" fill="#172b38">Два новых ключа попали в один пустой bucket</text>
+<path d="M20 49 H920" fill="none" stroke="#cedbe2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="95" text-anchor="middle" font-size="15" font-weight="400" fill="#496173">время</text>
+<path d="M36 107 V357 M31 349 l5 8 5-8" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="77" text-anchor="middle" font-size="21" font-weight="600" fill="#172b38">worker-1</text>
+<text x="203" y="99" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">put("R", gradeR)</text>
+<path d="M203 111 V354" fill="none" stroke="#e1e9ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="470" y="77" text-anchor="middle" font-size="21" font-weight="600" fill="#172b38">Ячейка 2</text>
+<text x="470" y="99" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">ссылка на первый узел</text>
+<path d="M470 111 V354" fill="none" stroke="#e1e9ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="754" y="77" text-anchor="middle" font-size="21" font-weight="600" fill="#172b38">worker-2</text>
+<text x="754" y="99" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">put("B", gradeB)</text>
+<path d="M754 111 V354" fill="none" stroke="#e1e9ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="84" y="119" width="239" height="34" rx="8" fill="#ffffff" stroke="#adc1cc" stroke-width="1.4"/>
+<text x="203" y="141" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">прочитал null</text>
+<rect x="398" y="119" width="145" height="34" rx="8" fill="#ffffff" stroke="#adc1cc" stroke-width="1.4"/>
+<text x="470" y="141" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">null</text>
+<rect x="628" y="119" width="253" height="34" rx="8" fill="#ffffff" stroke="#adc1cc" stroke-width="1.4"/>
+<text x="754" y="141" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">прочитал null</text>
+<path d="M397 136 H325 M331 132 L325 136 l6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M543 136 H625 M619 132 L625 136 l-6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="84" y="170" width="239" height="53" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.4"/>
+<text x="203" y="192" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">CAS(null → R) → true</text>
+<text x="203" y="213" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">узел R опубликован</text>
+<rect x="398" y="179" width="145" height="34" rx="8" fill="#ffffff" stroke="#adc1cc" stroke-width="1.4"/>
+<text x="470" y="201" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">R</text>
+<path d="M325 196 H395 M389 192 L395 196 l-6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="234" width="264" height="53" rx="8" fill="#f5f7f8" stroke="#9daeb8" stroke-width="1.4"/>
+<text x="754" y="256" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">CAS(null → B) → false</text>
+<text x="754" y="277" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">в ячейке уже R</text>
+<path d="M543 255 H620 M614 251 L620 255 l-6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="398" y="238" width="145" height="34" rx="8" fill="#ffffff" stroke="#adc1cc" stroke-width="1.4"/>
+<text x="470" y="260" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">R</text>
+<rect x="622" y="300" width="264" height="53" rx="8" fill="#edf4f8" stroke="#59839a" stroke-width="1.4"/>
+<text x="754" y="322" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">тот же put читает R</text>
+<text x="754" y="343" text-anchor="middle" font-size="16" font-weight="400" fill="#496173">под монитором R добавляет B</text>
+<path d="M620 327 H560 M566 323 L560 327 l6 4" fill="none" stroke="#496173" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="383" y="310" width="175" height="34" rx="8" fill="#e9f5ef" stroke="#18765a" stroke-width="1.4"/>
+<text x="470" y="332" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">R → B</text>
+<path d="M20 373 H920" fill="none" stroke="#cedbe2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="470" y="401" text-anchor="middle" font-size="18" font-weight="600" fill="#172b38">В таблице две новые записи. Каждый worker вызвал put один раз и получил null.</text>
+</g>
+</svg>

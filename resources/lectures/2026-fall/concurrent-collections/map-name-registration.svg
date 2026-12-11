@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-labelledby="title description">
+  <title id="title">Две регистрации имени luna</title>
+  <desc id="description">Имя luna свободно. Слева потоки 17 и 42 по отдельности проверили имя и увидели false. Сначала put записал 17, затем другой put заменил владельца на 42, оба пользователя получили подтверждение. Справа putIfAbsent для 17 вернул null, а для 42 вернул 17. Владелец остался 17.</desc>
+  <defs><style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #203744; }
+    .heading { font-size: 19px; font-weight: 600; }
+    .type { font-size: 22px; font-weight: 700; }
+    .label { font-size: 17px; }
+    .small { font-size: 16px; }
+    .method { font-family: Menlo, Consolas, monospace; font-size: 16px; }
+    .value { font-size: 18px; font-weight: 600; }
+  </style></defs>
+  <rect x="1" y="1" width="878" height="378" rx="14" fill="#ffffff" stroke="#cedbe1"/>
+  <text class="heading" x="440" y="33" text-anchor="middle">Имя «luna» свободно. Его регистрируют пользователи 17 и 42.</text>
+  <path d="M18 51 H862 M438 66 V360" fill="none" stroke="#cbd8de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="type" x="29" y="86" text-anchor="start">HashMap</text>
+  <text class="label" x="29" y="113" text-anchor="start">Проверка и запись в разных вызовах</text>
+  <text class="type" x="460" y="86" text-anchor="start">ConcurrentHashMap</text>
+  <text class="label" x="460" y="113" text-anchor="start">Проверка и запись в одном putIfAbsent</text>
+  <rect x="29" y="134" width="392" height="134" rx="9" fill="#f1f6f8" stroke="#96acb7"/>
+  <rect x="460" y="134" width="392" height="134" rx="9" fill="#f1f6f8" stroke="#96acb7"/>
+  <text class="small" x="43" y="159" text-anchor="start">Оба потока проверяют имя.</text>
+  <text class="method" x="43" y="184" text-anchor="start">containsKey("luna") → false</text>
+  <path d="M42 196 H407" fill="none" stroke="#cbd8de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="small" x="43" y="220" text-anchor="start">Затем каждый записывает свой номер.</text>
+  <text class="method" x="43" y="247" text-anchor="start">put("luna", 17)</text>
+  <path d="M195 241 H222 M217 237 l5 4 -5 4" fill="none" stroke="#32627c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="method" x="234" y="247" text-anchor="start">put("luna", 42)</text>
+  <text class="small" x="474" y="159" text-anchor="start">Поток пользователя 17</text>
+  <text class="method" x="474" y="184" text-anchor="start">putIfAbsent("luna", 17) → null</text>
+  <path d="M473 196 H837" fill="none" stroke="#cbd8de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="small" x="474" y="220" text-anchor="start">Поток пользователя 42</text>
+  <text class="method" x="474" y="247" text-anchor="start">putIfAbsent("luna", 42) → 17</text>
+  <text class="label" x="29" y="302" text-anchor="start">Владелец имени</text>
+  <rect x="184" y="278" width="145" height="35" rx="6" fill="#f1f6f8" stroke="#7894a2"/>
+  <text class="value" x="257" y="302" text-anchor="middle">luna → 42</text>
+  <text class="label" x="460" y="302" text-anchor="start">Владелец имени</text>
+  <rect x="615" y="278" width="145" height="35" rx="6" fill="#def2e7" stroke="#277350"/>
+  <text class="value" x="688" y="302" text-anchor="middle">luna → 17</text>
+  <text class="small" x="29" y="346" text-anchor="start">Оба пользователя получили подтверждение.</text>
+  <path d="M462 339 l4 4 9-11" fill="none" stroke="#277350" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="small" x="486" y="346" text-anchor="start">Подтверждение получил только 17.</text>
+</svg>

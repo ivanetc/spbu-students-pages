@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="526" viewBox="0 0 900 526" role="img" aria-labelledby="title description">
+<title id="title">Два варианта выполнения getAndAddInt в OpenJDK 21</title>
+<desc id="description">Начальное значение ноль. В обеих трассах worker-1 первым увеличивает поле до единицы. В варианте с циклом worker-2 успевает прочитать ноль, получает отказ CAS, перечитывает единицу и меняет её на два. В варианте HotSpot на x86-64 атомарная инструкция worker-2 складывает единицу из регистра с полем и оставляет прежнее значение поля в регистре. В обоих случаях getAndAddInt возвращает один, incrementAndGet возвращает два.</desc>
+<defs><linearGradient id="accent"><stop stop-color="#155799"/><stop offset="1" stop-color="#159957"/></linearGradient></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="898" height="524" rx="15" fill="#ffffff" stroke="#d6e0e5" stroke-width="1.5"/>
+<path d="M23 23 H61" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="75" y="31" font-size="22" font-weight="650" text-anchor="start" fill="#193341">Как worker-2 выполняет getAndAddInt(…, 1)</text>
+<text x="23" y="61" font-size="18" font-weight="400" text-anchor="start" fill="#425d6b">В начале в поле 0. В обоих вариантах первую прибавку выполняет worker-1.</text>
+<rect x="22" y="84" width="420" height="340" rx="14" fill="#f7fafd" stroke="#bfd3df" stroke-width="1.5"/>
+<rect x="458" y="84" width="420" height="340" rx="14" fill="#f5faf7" stroke="#c1d9cf" stroke-width="1.5"/>
+<path d="M44 108 h26" fill="none" stroke="#235d89" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="141" font-size="22" font-weight="650" text-anchor="start" fill="#235d89">Цикл CAS в Java</text>
+<path d="M480 108 h26" fill="none" stroke="#176d60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="478" y="141" font-size="22" font-weight="650" text-anchor="start" fill="#176d60">Инструкция процессора</text>
+<text x="42" y="175" font-size="17" font-weight="400" text-anchor="start" fill="#193341">worker-2 прочитал 0 и вычислил 0 + 1.</text>
+<text x="42" y="202" font-size="16.5" font-weight="400" text-anchor="start" fill="#425d6b">До попытки записи worker-1 меняет поле 0 → 1.</text>
+<rect x="44" y="221" width="371" height="45" rx="9" fill="#fff" stroke="#aebfc8" stroke-width="1.5"/>
+<text x="61" y="250" font-size="19" font-weight="650" text-anchor="start" fill="#193341" font-family="Menlo, Consolas, monospace">CAS(0, 1)</text>
+<text x="395" y="250" font-size="17" font-weight="400" text-anchor="end" fill="#193341">false · в поле уже 1</text>
+<path d="M73 267 V301 H89" fill="none" stroke="#235d89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 301 l-7 -4 L87 305 Z" fill="#235d89"/>
+<text x="104" y="307" font-size="17.5" font-weight="650" text-anchor="start" fill="#235d89">снова читает поле → 1</text>
+<rect x="44" y="326" width="371" height="45" rx="9" fill="#eaf3f8" stroke="#235d89" stroke-width="1.5"/>
+<text x="61" y="355" font-size="19" font-weight="650" text-anchor="start" fill="#193341" font-family="Menlo, Consolas, monospace">CAS(1, 2)</text>
+<text x="395" y="355" font-size="17" font-weight="400" text-anchor="end" fill="#193341">true · в поле теперь 2</text>
+<text x="43" y="402" font-size="17.5" font-weight="400" text-anchor="start" fill="#193341">Возвращает 1 из успешной попытки.</text>
+<rect x="488" y="167" width="108" height="48" rx="8" fill="#e0f0e9" stroke="#176d60" stroke-width="1.5"/>
+<path d="M507 161 v6 M507 215 v6" fill="none" stroke="#176d60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M525 161 v6 M525 215 v6" fill="none" stroke="#176d60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M543 161 v6 M543 215 v6" fill="none" stroke="#176d60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M561 161 v6 M561 215 v6" fill="none" stroke="#176d60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M579 161 v6 M579 215 v6" fill="none" stroke="#176d60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482 180 h6 M596 180 h6" fill="none" stroke="#176d60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482 201 h6 M596 201 h6" fill="none" stroke="#176d60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="542" y="197" font-size="17" font-weight="650" text-anchor="middle" fill="#176d60" font-family="Menlo, Consolas, monospace">lock xaddl</text>
+<text x="616" y="184" font-size="16.5" font-weight="400" text-anchor="start" fill="#193341">Возможный выбор HotSpot C2</text>
+<text x="616" y="207" font-size="16.5" font-weight="400" text-anchor="start" fill="#193341">на процессоре x86-64</text>
+<text x="681" y="248" font-size="18" font-weight="650" text-anchor="middle" fill="#193341">Поле</text>
+<text x="803" y="248" font-size="18" font-weight="650" text-anchor="middle" fill="#193341">Регистр</text>
+<text x="681" y="268" font-size="15.5" font-weight="400" text-anchor="middle" fill="#425d6b">до → после</text>
+<text x="803" y="268" font-size="15.5" font-weight="400" text-anchor="middle" fill="#425d6b">до → после</text>
+<path d="M482 277 H853" fill="none" stroke="#b8cec4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="482" y="304" font-size="18" font-weight="400" text-anchor="start" fill="#193341">worker-1</text>
+<text x="681" y="304" font-size="19.5" font-weight="400" text-anchor="middle" fill="#193341" font-family="Menlo, Consolas, monospace">0 → 1</text>
+<text x="803" y="304" font-size="19.5" font-weight="400" text-anchor="middle" fill="#193341" font-family="Menlo, Consolas, monospace">1 → 0</text>
+<rect x="478" y="317" width="378" height="35" rx="6" fill="#e5f2eb" stroke="#c0d7cb" stroke-width="1.5"/>
+<text x="487" y="341" font-size="18" font-weight="650" text-anchor="start" fill="#193341">worker-2</text>
+<text x="681" y="341" font-size="19.5" font-weight="650" text-anchor="middle" fill="#193341" font-family="Menlo, Consolas, monospace">1 → 2</text>
+<text x="803" y="341" font-size="19.5" font-weight="650" text-anchor="middle" fill="#193341" font-family="Menlo, Consolas, monospace">1 → 1</text>
+<text x="478" y="380" font-size="17" font-weight="400" text-anchor="start" fill="#193341">В регистре до команды лежит прибавка +1,</text>
+<text x="478" y="402" font-size="17" font-weight="400" text-anchor="start" fill="#193341">после команды — прежнее значение поля.</text>
+<path d="M225 424 V443 H451 M673 424 V443 H451 V452" fill="none" stroke="#63838b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M451 457 l-4 -7 L455 450 Z" fill="#63838b"/>
+<rect x="62" y="459" width="776" height="48" rx="10" fill="#eef5f5" stroke="#b8cbce" stroke-width="1.5"/>
+<text x="450" y="490" font-size="20" font-weight="650" text-anchor="middle" fill="#193341">getAndAddInt вернул 1     →     incrementAndGet вернул 1 + 1 = 2</text>
+</g>
+</svg>

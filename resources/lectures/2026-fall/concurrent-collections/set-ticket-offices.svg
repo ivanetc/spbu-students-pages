@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="377" viewBox="0 0 880 377" role="img" aria-labelledby="title description">
+  <title id="title">Две кассы выбирают места 12 и 17</title>
+  <desc id="description">Обе кассы выбирают минимальный свободный номер. Слева оба first возвращают 12, и только одна касса успешно удаляет место. Справа каждый pollFirst одновременно извлекает и возвращает номер. В показанном порядке касса 1 получает 12, касса 2 получает 17.</desc>
+  <defs><style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #203744; }
+    .heading { font-size: 19px; font-weight: 600; }
+    .type { font-size: 22px; font-weight: 700; }
+    .label { font-size: 17px; }
+    .small { font-size: 16px; }
+    .method { font-family: Menlo, Consolas, monospace; font-size: 16px; }
+    .value { font-size: 18px; font-weight: 600; }
+  </style></defs>
+  <rect x="1" y="1" width="878" height="375" rx="14" fill="#ffffff" stroke="#cedbe1"/>
+  <text class="heading" x="440" y="33" text-anchor="middle">Свободны места 12 и 17. Каждая касса берёт место с наименьшим номером.</text>
+  <path d="M18 51 H862 M438 66 V357" fill="none" stroke="#cbd8de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="type" x="29" y="86" text-anchor="start">TreeSet</text>
+  <text class="label" x="29" y="113" text-anchor="start">Общий монитор на каждый вызов</text>
+  <text class="type" x="460" y="86" text-anchor="start">ConcurrentSkipListSet</text>
+  <text class="label" x="460" y="113" text-anchor="start">Выбор и удаление за один вызов</text>
+  <rect x="29" y="133" width="392" height="123" rx="9" fill="#f1f6f8" stroke="#96acb7"/>
+  <rect x="460" y="133" width="392" height="123" rx="9" fill="#f1f6f8" stroke="#96acb7"/>
+  <text class="small" x="43" y="160" text-anchor="start">Касса 1</text>
+  <text class="method" x="124" y="160" text-anchor="start">first() → 12</text>
+  <text class="small" x="43" y="185" text-anchor="start">Касса 2</text>
+  <text class="method" x="124" y="185" text-anchor="start">first() → 12</text>
+  <path d="M42 194 H407" fill="none" stroke="#cbd8de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="small" x="43" y="219" text-anchor="start">Касса 1</text>
+  <text class="method" x="124" y="219" text-anchor="start">remove(12) → true</text>
+  <text class="small" x="43" y="244" text-anchor="start">Касса 2</text>
+  <text class="method" x="124" y="244" text-anchor="start">remove(12) → false</text>
+  <text class="small" x="474" y="161" text-anchor="start">Касса 1</text>
+  <text class="method" x="555" y="161" text-anchor="start">pollFirst() → 12</text>
+  <text class="small" x="555" y="186" text-anchor="start">Осталось место 17.</text>
+  <path d="M473 194 H837" fill="none" stroke="#cbd8de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="small" x="474" y="219" text-anchor="start">Касса 2</text>
+  <text class="method" x="555" y="219" text-anchor="start">pollFirst() → 17</text>
+  <text class="small" x="555" y="244" text-anchor="start">Свободных мест больше нет.</text>
+  <text class="small" x="29" y="294" text-anchor="start">Касса 1</text>
+  <path d="M100 275 h45 q3 0 3 3 v6 a4 4 0 0 0 0 8 v6 q0 3 -3 3 h-45 q-3 0 -3 -3 v-6 a4 4 0 0 0 0 -8 v-6 q0 -3 3 -3 Z" fill="#def2e7" stroke="#277350"/>
+  <text class="value" x="122" y="294" text-anchor="middle">12</text>
+  <text class="small" x="176" y="294" text-anchor="start">Касса 2</text>
+  <text class="small" x="460" y="294" text-anchor="start">Касса 1</text>
+  <path d="M531 275 h45 q3 0 3 3 v6 a4 4 0 0 0 0 8 v6 q0 3 -3 3 h-45 q-3 0 -3 -3 v-6 a4 4 0 0 0 0 -8 v-6 q0 -3 3 -3 Z" fill="#def2e7" stroke="#277350"/>
+  <text class="value" x="553" y="294" text-anchor="middle">12</text>
+  <text class="small" x="607" y="294" text-anchor="start">Касса 2</text>
+  <text class="small" x="242" y="294" text-anchor="start">ищет место заново</text>
+  <path d="M678 275 h45 q3 0 3 3 v6 a4 4 0 0 0 0 8 v6 q0 3 -3 3 h-45 q-3 0 -3 -3 v-6 a4 4 0 0 0 0 -8 v-6 q0 -3 3 -3 Z" fill="#def2e7" stroke="#277350"/>
+  <text class="value" x="700" y="294" text-anchor="middle">17</text>
+  <path d="M18 321 H862" fill="none" stroke="#cbd8de" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="small" x="440" y="353" text-anchor="middle">С TreeSet можно получить тот же результат, вызвав pollFirst() под общим монитором.</text>
+</svg>
